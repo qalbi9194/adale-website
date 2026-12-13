@@ -516,3 +516,19 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .corp-service-link:hover span { transform:translateX(4px); }
 @media(max-width:900px) { .corp-services-grid { grid-template-columns:1fr 1fr; }.corp-service-card:last-child { grid-column:1/-1; min-height:230px; } }
 @media(max-width:600px) { .corp-services { padding:57px 0 62px; }.corp-services-heading { margin-bottom:25px; }.corp-services-heading>p:last-child { font-size:.88rem; }.corp-services-grid { grid-template-columns:1fr; gap:13px; }.corp-service-card,.corp-service-card:last-child { grid-column:auto; min-height:235px; padding:22px; } }
+
+
+/* ADALE app download cards */
+.corp-download { position:relative; overflow:hidden; border:1px solid #dce6f5; background:linear-gradient(135deg,#f1f6ff 0%,#e8efff 58%,#fff8e8 100%); }
+.corp-download:after { position:absolute; right:-58px; top:-75px; width:190px; height:190px; border:1px solid rgba(23,75,154,.10); border-radius:50%; content:""; box-shadow:0 0 0 20px rgba(23,75,154,.025),0 0 0 42px rgba(23,75,154,.018); pointer-events:none; }
+.corp-download-heading { position:relative; z-index:1; }
+.corp-download-kicker { color:#a77b22; font-size:.62rem; font-weight:900; letter-spacing:.14em; }
+.corp-download h2 { margin:5px 0 2px; font-size:1.65rem; letter-spacing:-.035em; }
+.corp-download .corp-download-heading p { max-width:430px; margin:4px 0 16px; color:#4e5b78; font-size:.82rem; line-height:1.5; }
+.corp-store-row { position:relative; z-index:1; gap:10px; }
+.corp-store-disabled { flex:1 1 145px; min-width:0; min-height:58px; padding:9px 12px; border:1px solid rgba(255,255,255,.2); border-radius:12px; cursor:default; box-shadow:0 7px 16px rgba(9,19,43,.12); }
+.corp-store-symbol { display:grid; place-items:center; width:27px; height:27px; border-radius:8px; color:#fff; background:rgba(255,255,255,.14); font-size:1rem; }
+.corp-store-disabled small { display:flex; flex-direction:column; gap:2px; color:#cbd5e8; font-size:.48rem; line-height:1.1; letter-spacing:.04em; }
+.corp-store-disabled strong { color:#fff; font-size:.91rem; letter-spacing:0; }
+.corp-store-disabled em { color:#f2d27c; font-size:.58rem; font-style:normal; font-weight:800; letter-spacing:.03em; }
+.corp-download .corp-download-note { position:relative; z-index:1; margin-top:13px; color:#65718a; font-size:.67rem; line-height:1.45; }
