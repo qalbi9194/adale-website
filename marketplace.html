@@ -163,7 +163,8 @@
     const empty = $("noResults");
     const count = $("resultCount");
     const message = $("authMessage");
-    const sellForm = $("sellProductForm");\n    const detailDialog = $("productDetailDialog");
+    const sellForm = $("sellProductForm");
+    const detailDialog = $("productDetailDialog");
     const chatDialog = $("marketChatDialog");
     let activeProduct = null;
     let activeChatId = null;
@@ -395,7 +396,12 @@
       grid.replaceChildren();
       filtered.forEach((product) => {
         const card = document.createElement("article");
-        card.className = "listing-card";\n        card.tabIndex = 0;\n        card.setAttribute("role", "button");\n        card.setAttribute("aria-label", "View details for " + (product.name || "marketplace item"));\n        card.addEventListener("click", () => openProductDetails(product));\n        card.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openProductDetails(product); } });
+        card.className = "listing-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "View details for " + (product.name || "marketplace item"));
+        card.addEventListener("click", () => openProductDetails(product));
+        card.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openProductDetails(product); } });
         const visual = document.createElement("div");
         visual.className = "listing-visual live-product-visual";
         if (product.imageUrl) {
