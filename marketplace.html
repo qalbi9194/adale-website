@@ -119,7 +119,9 @@
       <form class="market-chat-form" id="marketChatForm"><textarea id="marketChatInput" maxlength="2000" rows="1" placeholder="Write a message…" aria-label="Write a message" required></textarea><button id="marketChatSend" type="submit">Send</button></form>
     </dialog>
 
-    <dialog class="market-inbox-dialog" id="marketInboxDialog" aria-labelledby="marketInboxTitle"><div class="market-chat-head"><div><h2 id="marketInboxTitle">Your conversations</h2><p>Chats shared with the Adale app</p></div><button class="market-chat-close" id="marketInboxClose" type="button" aria-label="Close inbox">×</button></div><div class="market-inbox-list" id="marketInboxList"><p class="market-inbox-empty">Loading conversations…</p></div></dialog>\n\n    <section class="market-community">
+    <dialog class="market-inbox-dialog" id="marketInboxDialog" aria-labelledby="marketInboxTitle"><div class="market-chat-head"><div><h2 id="marketInboxTitle">Your conversations</h2><p>Chats shared with the Adale app</p></div><button class="market-chat-close" id="marketInboxClose" type="button" aria-label="Close inbox">×</button></div><div class="market-inbox-list" id="marketInboxList"><p class="market-inbox-empty">Loading conversations…</p></div></dialog>
+
+    <section class="market-community">
       <div class="wrap community-panel">
         <div class="community-symbol">A<span>✦</span></div>
         <div><div class="eyebrow eyebrow-blue">The Adale approach</div><h2>Discovery feels better<br>when community comes first.</h2><p>This preview explores a simple, welcoming marketplace style that can grow alongside the Adale app.</p></div>
@@ -165,7 +167,8 @@
     const message = $("authMessage");
     const sellForm = $("sellProductForm");
     const detailDialog = $("productDetailDialog");
-    const chatDialog = $("marketChatDialog");\n    const inboxDialog = $("marketInboxDialog");
+    const chatDialog = $("marketChatDialog");
+    const inboxDialog = $("marketInboxDialog");
     let activeProduct = null;
     let activeChatId = null;
     let stopChatListener = null;
@@ -722,7 +725,8 @@
         $("loginTab").hidden = true;
         $("registerTab").hidden = true;
         $("logoutButton").hidden = false;
-        $("sellPanel").hidden = false;\n        $("openMessengerInbox").hidden = false;
+        $("sellPanel").hidden = false;
+        $("openMessengerInbox").hidden = false;
         $("searchHint").textContent = "Live";
         await loadProducts();
       } else {
@@ -731,7 +735,9 @@
         $("loginTab").hidden = false;
         $("registerTab").hidden = false;
         $("logoutButton").hidden = true;
-        $("sellPanel").hidden = true;\n        $("openMessengerInbox").hidden = true;\n        if (inboxDialog.open) inboxDialog.close();
+        $("sellPanel").hidden = true;
+        $("openMessengerInbox").hidden = true;
+        if (inboxDialog.open) inboxDialog.close();
         $("listingIntro").textContent = "Sign in to view live listings from the Adale community.";
         grid.replaceChildren();
         count.textContent = "Sign in required";
