@@ -11,7 +11,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .market-chat-dialog{width:min(620px,calc(100% - 28px));max-height:min(760px,90vh);padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-chat-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-chat-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:#111b3b;color:#fff}.market-chat-head h2{margin:0;font-size:1.12rem}.market-chat-head p{margin:4px 0 0;color:#d7def7;font-size:.85rem}.market-chat-close{border:0;background:#ffffff20;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}.market-chat-messages{height:min(440px,55vh);overflow:auto;padding:18px;background:#f5f7fc;display:flex;flex-direction:column;gap:10px}.market-chat-empty{margin:auto;text-align:center;color:#66708b;font-size:.92rem}.market-chat-bubble{max-width:82%;padding:10px 13px;border-radius:15px;background:#fff;border:1px solid #e5e9f3;overflow-wrap:anywhere;align-self:flex-start}.market-chat-bubble.mine{align-self:flex-end;background:#e9eaff;border-color:#d9dcff}.market-chat-sender{display:block;margin-bottom:4px;color:#58628a;font-size:.72rem;font-weight:700}.market-chat-time{display:block;margin-top:5px;color:#7b849d;font-size:.68rem;text-align:right}.market-chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid #e8ebf3;background:#fff}.market-chat-form textarea{flex:1;min-width:0;resize:vertical;min-height:44px;max-height:120px;border:1px solid #d8deed;border-radius:12px;padding:11px;font:inherit}.market-chat-form button{border:0;border-radius:12px;padding:0 18px;background:#5146e5;color:#fff;font-weight:700;cursor:pointer}.market-chat-form button:disabled{opacity:.55;cursor:not-allowed}.market-chat-status{padding:0 16px 12px;margin:0;color:#68728c;font-size:.8rem}.market-chat-status.error{color:#b42318}.detail-message-button{margin-top:15px;width:100%;min-height:46px;border:0;border-radius:12px;background:#5146e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.detail-message-button:disabled{opacity:.55;cursor:not-allowed}.market-inbox-button{border:1px solid #d8def0;border-radius:12px;background:#fff;color:#25335e;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.market-inbox-dialog{width:min(620px,calc(100% - 28px));max-height:min(760px,90vh);padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-inbox-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-inbox-list{padding:12px;max-height:65vh;overflow:auto}.market-inbox-item{display:flex;width:100%;align-items:center;gap:12px;padding:14px;border:0;border-bottom:1px solid #edf0f7;background:#fff;text-align:left;cursor:pointer}.market-inbox-item:hover{background:#f6f7ff}.market-inbox-avatar{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#e9eaff;color:#5146e5;font-weight:800}.market-inbox-copy{min-width:0;flex:1}.market-inbox-copy strong{display:block;color:#182344}.market-inbox-preview{display:block;overflow:hidden;color:#68728c;font-size:.84rem;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}.market-inbox-date{color:#7b849d;font-size:.72rem;white-space:nowrap}.market-inbox-unread{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:#5146e5;color:#fff;font-size:.7rem;font-weight:800}.market-inbox-empty{padding:38px 18px;text-align:center;color:#68728c}.market-profile-dialog{width:min(440px,calc(100% - 28px));padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-profile-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-profile-content{padding:0 24px 26px;text-align:center}.market-profile-cover{height:142px;margin:0 -24px 0;background:linear-gradient(135deg,#5146e5,#263c87 60%,#e5bc56);overflow:hidden}.market-profile-cover img{width:100%;height:100%;object-fit:cover;display:block}.market-profile-avatar{width:100px;height:100px;margin:-50px auto 14px;position:relative;border:4px solid #fff;border-radius:50%;object-fit:cover;background:#e9eaff;color:#5146e5;display:grid;place-items:center;font-size:2rem;font-weight:800}.market-profile-name{margin:0;color:#17213f;font-size:1.35rem}.market-profile-bio{margin:10px 0;color:#5d6782;white-space:pre-wrap;overflow-wrap:anywhere}.market-profile-location{margin:8px 0;color:#68728c;font-size:.88rem}.market-profile-joined{margin:8px 0;color:#8790a5;font-size:.78rem}.market-profile-open{border:0;border-radius:11px;padding:10px 15px;background:#5146e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.market-profile-view{border:1px solid #ffffff55;border-radius:10px;padding:8px 12px;background:#ffffff18;color:#fff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}.market-profile-stats{display:flex;justify-content:center;gap:12px;margin:18px 0}.market-profile-stat{min-width:112px;border:1px solid #e4e8f3;border-radius:12px;padding:10px 14px;background:#fff;color:#25335e;font:inherit;cursor:pointer}.market-profile-stat strong{display:block;font-size:1.05rem;color:#17213f}.market-profile-stat span{font-size:.78rem;color:#68728c}.market-follow-list-dialog{width:min(440px,calc(100% - 28px));max-height:min(620px,86vh);padding:0;border:1px solid #dfe4f2;border-radius:20px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-follow-list-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-follow-list{padding:10px 16px;max-height:65vh;overflow:auto}.market-follow-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #edf0f7}.market-follow-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#e9eaff;color:#5146e5;font-weight:800}.market-follow-name{font-weight:700;color:#17213f}
+    .market-chat-dialog{width:min(620px,calc(100% - 28px));max-height:min(760px,90vh);padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-chat-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-chat-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:#111b3b;color:#fff}.market-chat-head h2{margin:0;font-size:1.12rem}.market-chat-head p{margin:4px 0 0;color:#d7def7;font-size:.85rem}.market-chat-close{border:0;background:#ffffff20;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}.market-chat-messages{height:min(440px,55vh);overflow:auto;padding:18px;background:#f5f7fc;display:flex;flex-direction:column;gap:10px}.market-chat-empty{margin:auto;text-align:center;color:#66708b;font-size:.92rem}.market-chat-bubble{max-width:82%;padding:10px 13px;border-radius:15px;background:#fff;border:1px solid #e5e9f3;overflow-wrap:anywhere;align-self:flex-start}.market-chat-bubble.mine{align-self:flex-end;background:#e9eaff;border-color:#d9dcff}.market-chat-sender{display:block;margin-bottom:4px;color:#58628a;font-size:.72rem;font-weight:700}.market-chat-time{display:block;margin-top:5px;color:#7b849d;font-size:.68rem;text-align:right}.market-chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid #e8ebf3;background:#fff}.market-chat-form textarea{flex:1;min-width:0;resize:vertical;min-height:44px;max-height:120px;border:1px solid #d8deed;border-radius:12px;padding:11px;font:inherit}.market-chat-form button{border:0;border-radius:12px;padding:0 18px;background:#5146e5;color:#fff;font-weight:700;cursor:pointer}.market-chat-form button:disabled{opacity:.55;cursor:not-allowed}.market-chat-status{padding:0 16px 12px;margin:0;color:#68728c;font-size:.8rem}.market-chat-status.error{color:#b42318}.detail-message-button{margin-top:15px;width:100%;min-height:46px;border:0;border-radius:12px;background:#5146e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.detail-message-button:disabled{opacity:.55;cursor:not-allowed}.market-inbox-button{border:1px solid #d8def0;border-radius:12px;background:#fff;color:#25335e;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.market-inbox-dialog{width:min(620px,calc(100% - 28px));max-height:min(760px,90vh);padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-inbox-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-inbox-list{padding:12px;max-height:65vh;overflow:auto}.market-inbox-item{display:flex;width:100%;align-items:center;gap:12px;padding:14px;border:0;border-bottom:1px solid #edf0f7;background:#fff;text-align:left;cursor:pointer}.market-inbox-item:hover{background:#f6f7ff}.market-inbox-avatar{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#e9eaff;color:#5146e5;font-weight:800}.market-inbox-copy{min-width:0;flex:1}.market-inbox-copy strong{display:block;color:#182344}.market-inbox-preview{display:block;overflow:hidden;color:#68728c;font-size:.84rem;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}.market-inbox-date{color:#7b849d;font-size:.72rem;white-space:nowrap}.market-inbox-unread{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:#5146e5;color:#fff;font-size:.7rem;font-weight:800}.market-inbox-empty{padding:38px 18px;text-align:center;color:#68728c}.market-profile-dialog{width:min(440px,calc(100% - 28px));padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-profile-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-profile-content{padding:0 24px 26px;text-align:center}.market-profile-cover{height:142px;margin:0 -24px 0;background:linear-gradient(135deg,#5146e5,#263c87 60%,#e5bc56);overflow:hidden}.market-profile-cover img{width:100%;height:100%;object-fit:cover;display:block}.market-profile-avatar{width:100px;height:100px;margin:-50px auto 14px;position:relative;border:4px solid #fff;border-radius:50%;object-fit:cover;background:#e9eaff;color:#5146e5;display:grid;place-items:center;font-size:2rem;font-weight:800}.market-profile-name{margin:0;color:#17213f;font-size:1.35rem}.market-profile-bio{margin:10px 0;color:#5d6782;white-space:pre-wrap;overflow-wrap:anywhere}.market-profile-location{margin:8px 0;color:#68728c;font-size:.88rem}.market-profile-joined{margin:8px 0;color:#8790a5;font-size:.78rem}.market-profile-open{border:0;border-radius:11px;padding:10px 15px;background:#5146e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.market-profile-view{border:1px solid #ffffff55;border-radius:10px;padding:8px 12px;background:#ffffff18;color:#fff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}.my-listings-dialog{width:min(760px,calc(100% - 28px));max-height:88vh;overflow:auto;padding:0;border:1px solid #dfe4f2;border-radius:20px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.my-listings-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.my-listings-content{padding:16px;display:grid;gap:12px}.my-listing-row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;border:1px solid #e8ebf4;border-radius:14px}.my-listing-row img{width:84px;height:84px;object-fit:cover;border-radius:10px}.my-listing-title{font-weight:800;margin:0 0 5px}.my-listing-meta{font-size:.85rem;color:#66708a;margin:0}.my-listing-actions{display:flex;gap:7px;flex-wrap:wrap}.my-listing-actions button,.my-listing-editor button{border:0;border-radius:9px;padding:8px 11px;font-weight:700;cursor:pointer}.my-listing-edit{background:#eef0ff;color:#5146e5}.my-listing-delete{background:#fff0f0;color:#b42318}.my-listing-editor{grid-column:1/-1;display:grid;gap:9px;padding-top:10px;border-top:1px solid #edf0f7}.my-listing-editor input,.my-listing-editor textarea{width:100%;padding:10px;border:1px solid #dfe4f2;border-radius:9px;font:inherit}.my-listing-editor button{background:#5146e5;color:#fff}.my-listings-empty{text-align:center;padding:26px;color:#68728c}@media(max-width:560px){.my-listing-row{grid-template-columns:64px minmax(0,1fr)}.my-listing-row img{width:64px;height:64px}.my-listing-actions{grid-column:1/-1}}.market-profile-stats{display:flex;justify-content:center;gap:12px;margin:18px 0}.market-profile-stat{min-width:112px;border:1px solid #e4e8f3;border-radius:12px;padding:10px 14px;background:#fff;color:#25335e;font:inherit;cursor:pointer}.market-profile-stat strong{display:block;font-size:1.05rem;color:#17213f}.market-profile-stat span{font-size:.78rem;color:#68728c}.market-follow-list-dialog{width:min(440px,calc(100% - 28px));max-height:min(620px,86vh);padding:0;border:1px solid #dfe4f2;border-radius:20px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-follow-list-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-follow-list{padding:10px 16px;max-height:65vh;overflow:auto}.market-follow-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #edf0f7}.market-follow-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#e9eaff;color:#5146e5;font-weight:800}.market-follow-name{font-weight:700;color:#17213f}
   </style>
 </head>
 <body>
@@ -86,7 +86,7 @@
         </section>
         <div class="market-toolbar">
           <div><div class="eyebrow eyebrow-blue">Browse a little</div><h2>Explore live listings</h2></div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="market-inbox-button" id="openMessengerInbox" type="button" hidden>✉ Messenger Inbox</button><span class="result-count" id="resultCount" aria-live="polite">Sign in required</span></div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="market-inbox-button" id="openMessengerInbox" type="button" hidden>✉ Messenger Inbox</button><button class="market-inbox-button" id="openMyListings" type="button" hidden>My Listings</button><span class="result-count" id="resultCount" aria-live="polite">Sign in required</span></div>
         </div>
         <p class="listing-intro" id="listingIntro">Live listings from the Adale community.</p>
         <div class="listing-grid" id="listingGrid" aria-live="polite"></div>
@@ -123,6 +123,11 @@
 
     <dialog class="market-follow-list-dialog" id="marketFollowListDialog" aria-labelledby="marketFollowListTitle"><div class="market-chat-head"><div><h2 id="marketFollowListTitle">Followers</h2><p>People in the Adale community</p></div><button class="market-chat-close" id="marketFollowListClose" type="button" aria-label="Close list">×</button></div><div class="market-follow-list" id="marketFollowList"><p class="market-inbox-empty">Loading…</p></div></dialog>
 
+    <dialog class="my-listings-dialog" id="myListingsDialog" aria-labelledby="myListingsTitle">
+      <div class="market-chat-head"><div><h2 id="myListingsTitle">My Listings</h2><p>Manage the items you have published</p></div><button class="market-chat-close" id="myListingsClose" type="button" aria-label="Close listings">×</button></div>
+      <div class="my-listings-content" id="myListingsContent"><p class="my-listings-empty">Loading your listings…</p></div>
+    </dialog>
+
     <dialog class="market-inbox-dialog" id="marketInboxDialog" aria-labelledby="marketInboxTitle"><div class="market-chat-head"><div><h2 id="marketInboxTitle">Your conversations</h2><p>Chats shared with the Adale app</p></div><button class="market-chat-close" id="marketInboxClose" type="button" aria-label="Close inbox">×</button></div><div class="market-inbox-list" id="marketInboxList"><p class="market-inbox-empty">Loading conversations…</p></div></dialog>
 
     <section class="market-community">
@@ -147,7 +152,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-    import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, updateDoc, serverTimestamp, query, orderBy, onSnapshot, where } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, onSnapshot, where } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCwcS3-caGxLdsBS5ZJsWJ3Rk8paWdH3ZM",
@@ -175,6 +180,7 @@
     const inboxDialog = $("marketInboxDialog");
     const profileDialog = $("marketProfileDialog");
     const followListDialog = $("marketFollowListDialog");
+    const myListingsDialog = $("myListingsDialog");
     let activeProduct = null;
     let activePeerUid = null;
     let activeChatId = null;
@@ -811,6 +817,171 @@
       empty.hidden = filtered.length !== 0;
     }
 
+    async function openMyListings() {
+      const user = auth.currentUser;
+      if (!user) return;
+      const container = $("myListingsContent");
+      container.replaceChildren();
+      const loading = document.createElement("p");
+      loading.className = "my-listings-empty";
+      loading.textContent = "Loading your listings…";
+      container.append(loading);
+      if (!myListingsDialog.open) myListingsDialog.showModal();
+      try {
+        const ownProducts = allProducts.filter((item) => item.sellerUid === user.uid);
+        container.replaceChildren();
+        if (!ownProducts.length) {
+          const emptyState = document.createElement("p");
+          emptyState.className = "my-listings-empty";
+          emptyState.textContent = "You haven't published any items yet.";
+          container.append(emptyState);
+          return;
+        }
+        for (const product of ownProducts) {
+          const row = document.createElement("article");
+          row.className = "my-listing-row";
+          if (product.imageUrl) {
+            const image = document.createElement("img");
+            image.src = product.imageUrl;
+            image.alt = product.name || "Your product";
+            image.loading = "lazy";
+            row.append(image);
+          } else {
+            const placeholder = document.createElement("div");
+            placeholder.className = "listing-visual";
+            placeholder.textContent = "ADALE";
+            row.append(placeholder);
+          }
+          const details = document.createElement("div");
+          const title = document.createElement("p");
+          title.className = "my-listing-title";
+          title.textContent = product.name || "Untitled listing";
+          const meta = document.createElement("p");
+          meta.className = "my-listing-meta";
+          meta.textContent = formatPrice(product.price) + " · " + (product.location || "No location");
+          details.append(title, meta);
+          row.append(details);
+          const actions = document.createElement("div");
+          actions.className = "my-listing-actions";
+          const edit = document.createElement("button");
+          edit.type = "button";
+          edit.className = "my-listing-edit";
+          edit.textContent = "Edit";
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "my-listing-delete";
+          remove.textContent = "Delete";
+          actions.append(edit, remove);
+          row.append(actions);
+
+          const editor = document.createElement("form");
+          editor.className = "my-listing-editor";
+          editor.hidden = true;
+          const nameInput = document.createElement("input");
+          nameInput.required = true;
+          nameInput.maxLength = 100;
+          nameInput.setAttribute("aria-label", "Product name");
+          nameInput.value = product.name || "";
+          const priceInput = document.createElement("input");
+          priceInput.required = true;
+          priceInput.maxLength = 40;
+          priceInput.setAttribute("aria-label", "Price in ETB");
+          priceInput.value = product.price || "";
+          const locationInput = document.createElement("input");
+          locationInput.required = true;
+          locationInput.maxLength = 100;
+          locationInput.setAttribute("aria-label", "Location");
+          locationInput.value = product.location || "";
+          const descriptionInput = document.createElement("textarea");
+          descriptionInput.required = true;
+          descriptionInput.maxLength = 1500;
+          descriptionInput.rows = 3;
+          descriptionInput.setAttribute("aria-label", "Description");
+          descriptionInput.value = product.description || "";
+          const save = document.createElement("button");
+          save.type = "submit";
+          save.textContent = "Save changes";
+          const status = document.createElement("p");
+          status.className = "my-listing-meta";
+          editor.append(nameInput, priceInput, locationInput, descriptionInput, save, status);
+          row.append(editor);
+          edit.addEventListener("click", () => { editor.hidden = !editor.hidden; });
+          editor.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (auth.currentUser?.uid !== user.uid || product.sellerUid !== user.uid) return;
+            save.disabled = true;
+            status.textContent = "Saving…";
+            try {
+              await updateDoc(doc(db, "products", product.id), {
+                name: nameInput.value.trim(),
+                price: priceInput.value.trim(),
+                location: locationInput.value.trim(),
+                description: descriptionInput.value.trim()
+              });
+              Object.assign(product, {
+                name: nameInput.value.trim(),
+                price: priceInput.value.trim(),
+                location: locationInput.value.trim(),
+                description: descriptionInput.value.trim()
+              });
+              title.textContent = product.name;
+              meta.textContent = formatPrice(product.price) + " · " + product.location;
+              status.textContent = "Changes saved.";
+              renderProducts(allProducts);
+            } catch (error) {
+              console.error("Adale listing update error:", error);
+              status.textContent = error.code === "permission-denied"
+                ? "Adale security rules did not allow editing this listing."
+                : "Could not save changes. Please try again.";
+            } finally {
+              save.disabled = false;
+            }
+          });
+          remove.addEventListener("click", async () => {
+            if (auth.currentUser?.uid !== user.uid || product.sellerUid !== user.uid) return;
+            if (!window.confirm("Delete “" + (product.name || "this item") + "” from Adale Marketplace?")) return;
+            remove.disabled = true;
+            remove.textContent = "Deleting…";
+            try {
+              await deleteDoc(doc(db, "products", product.id));
+              allProducts = allProducts.filter((item) => item.id !== product.id);
+              renderProducts(allProducts);
+              row.remove();
+              if (!$("myListingsContent").querySelector(".my-listing-row")) {
+                const emptyState = document.createElement("p");
+                emptyState.className = "my-listings-empty";
+                emptyState.textContent = "You haven't published any items yet.";
+                container.append(emptyState);
+              }
+            } catch (error) {
+              console.error("Adale listing delete error:", error);
+              remove.disabled = false;
+              remove.textContent = "Delete";
+              status.textContent = error.code === "permission-denied"
+                ? "Adale security rules did not allow deleting this listing."
+                : "Could not delete this item. Please try again.";
+            }
+          });
+          container.append(row);
+        }
+      } catch (error) {
+        console.error("Adale My Listings error:", error);
+        container.replaceChildren();
+        const errorText = document.createElement("p");
+        errorText.className = "my-listings-empty";
+        errorText.textContent = error.code === "permission-denied"
+          ? "Adale security rules did not allow loading your listings."
+          : "Could not load your listings. Please try again.";
+        container.append(errorText);
+      }
+    }
+
+    $("openMyListings").addEventListener("click", openMyListings);
+    $("myListingsClose").addEventListener("click", () => myListingsDialog.close());
+    myListingsDialog.addEventListener("click", (event) => {
+      if (event.target === myListingsDialog) myListingsDialog.close();
+    });
+
     async function loadProducts() {
       $("listingIntro").textContent = "Loading live listings from Adale…";
       try {
@@ -966,6 +1137,7 @@
         $("logoutButton").hidden = false;
         $("sellPanel").hidden = false;
         $("openMessengerInbox").hidden = false;
+        $("openMyListings").hidden = false;
         $("searchHint").textContent = "Live";
         await loadProducts();
       } else {
@@ -976,6 +1148,8 @@
         $("logoutButton").hidden = true;
         $("sellPanel").hidden = true;
         $("openMessengerInbox").hidden = true;
+        $("openMyListings").hidden = true;
+        if (myListingsDialog.open) myListingsDialog.close();
         if (inboxDialog.open) inboxDialog.close();
         $("listingIntro").textContent = "Sign in to view live listings from the Adale community.";
         grid.replaceChildren();
