@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b3b">
+  <meta name="description" content="Explore the Adale Marketplace design preview — a community-inspired place to discover items and services.">
+  <meta property="og:title" content="Adale Marketplace — Discover with community">
+  <meta property="og:description" content="A preview of the original Adale Marketplace experience.">
+  <title>Marketplace Preview | Adale</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Adale home">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 39 21.4 8.8c1-2.3 4.2-2.3 5.2 0L41 39h-8.4L24 19.7 15.9 39Z" fill="url(#blueMark)"/><path d="M7 29.2c8.9 5.7 19.2 5 32.4-5.4" fill="none" stroke="#e5bc56" stroke-width="4.5" stroke-linecap="round"/><defs><linearGradient id="blueMark" x1="8" y1="7" x2="40" y2="40"><stop stop-color="#7771ff"/><stop offset="1" stop-color="#3154d9"/></linearGradient></defs></svg></span>
+        <span class="brand-word">ADALE</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a><a href="index.html#features">Discover</a><a class="active" href="marketplace.html">Marketplace</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a>
+      </nav>
+      <a class="nav-action" href="index.html">Back to Adale <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="market-hero">
+      <div class="wrap market-hero-inner">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Discover with community</div>
+        <h1>Find something<br><span>worth sharing.</span></h1>
+        <p>A first look at the Adale Marketplace — a community-inspired space for discovering useful items, thoughtful finds and local services.</p>
+        <div class="market-search">
+          <label class="visually-hidden" for="marketSearch">Search example listings</label>
+          <span aria-hidden="true">⌕</span>
+          <input id="marketSearch" type="search" placeholder="Search items or categories…" autocomplete="off">
+          <span class="search-hint">Preview</span>
+        </div>
+        <div class="market-hero-meta"><span><i>✦</i> Explore by category</span><span><i>✦</i> Discover community finds</span><span><i>✦</i> A fresh Adale design</span></div>
+        <div class="hero-decoration decor-circle"></div><div class="hero-decoration decor-diamond"></div>
+      </div>
+    </section>
+
+    <section class="marketplace-content">
+      <div class="wrap">
+        <div class="preview-notice"><span>ⓘ</span><p><strong>Design preview:</strong> These sample cards and prices are illustrative only. They are not live listings, seller accounts or offers for sale. Marketplace availability and features will be confirmed in the Adale app.</p></div>
+        <div class="market-toolbar">
+          <div><div class="eyebrow eyebrow-blue">Browse a little</div><h2>Explore categories</h2></div>
+          <span class="result-count" id="resultCount" aria-live="polite">6 example cards</span>
+        </div>
+        <div class="category-filters" role="group" aria-label="Filter example listings">
+          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All finds</button>
+          <button class="filter-chip" type="button" data-filter="electronics" aria-pressed="false">Electronics</button>
+          <button class="filter-chip" type="button" data-filter="fashion" aria-pressed="false">Fashion</button>
+          <button class="filter-chip" type="button" data-filter="home" aria-pressed="false">Home & living</button>
+          <button class="filter-chip" type="button" data-filter="services" aria-pressed="false">Services</button>
+        </div>
+
+        <div class="listing-grid" id="listingGrid">
+          <article class="listing-card" data-category="fashion" data-search="woven tote bag handmade fashion accessories">
+            <div class="listing-visual art-bag"><span class="visual-pill">STYLE FIND</span><span class="visual-index">01</span></div>
+            <div class="listing-info"><div class="listing-category">Fashion & accessories</div><h3>Everyday woven tote</h3><div class="listing-bottom"><span class="example-price">Example · ETB 1,200</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-gold">A</span><span>Example community seller</span></div></div>
+          </article>
+          <article class="listing-card" data-category="electronics" data-search="wireless headphones audio electronics music">
+            <div class="listing-visual art-headphones"><span class="visual-pill">TECH FIND</span><span class="visual-index">02</span></div>
+            <div class="listing-info"><div class="listing-category">Electronics</div><h3>Wireless audio set</h3><div class="listing-bottom"><span class="example-price">Example · ETB 3,800</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-blue">A</span><span>Example community seller</span></div></div>
+          </article>
+          <article class="listing-card" data-category="home" data-search="minimal desk lamp light home decor">
+            <div class="listing-visual art-lamp"><span class="visual-pill">HOME FIND</span><span class="visual-index">03</span></div>
+            <div class="listing-info"><div class="listing-category">Home & living</div><h3>Soft glow desk lamp</h3><div class="listing-bottom"><span class="example-price">Example · ETB 2,450</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-purple">A</span><span>Example community seller</span></div></div>
+          </article>
+          <article class="listing-card" data-category="home" data-search="ceramic vase plant pot decor home living">
+            <div class="listing-visual art-vase"><span class="visual-pill">HOME FIND</span><span class="visual-index">04</span></div>
+            <div class="listing-info"><div class="listing-category">Home & living</div><h3>Modern ceramic vase</h3><div class="listing-bottom"><span class="example-price">Example · ETB 980</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-green">A</span><span>Example community seller</span></div></div>
+          </article>
+          <article class="listing-card" data-category="electronics" data-search="phone stand mobile desk accessory electronics">
+            <div class="listing-visual art-phone"><span class="visual-pill">TECH FIND</span><span class="visual-index">05</span></div>
+            <div class="listing-info"><div class="listing-category">Electronics</div><h3>Foldable phone stand</h3><div class="listing-bottom"><span class="example-price">Example · ETB 620</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-gold">A</span><span>Example community seller</span></div></div>
+          </article>
+          <article class="listing-card" data-category="services" data-search="creative design service poster logo illustration">
+            <div class="listing-visual art-service"><span class="visual-pill">COMMUNITY SKILL</span><span class="visual-index">06</span></div>
+            <div class="listing-info"><div class="listing-category">Services</div><h3>Creative design service</h3><div class="listing-bottom"><span class="example-price">Example · Ask for details</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-blue">A</span><span>Example community seller</span></div></div>
+          </article>
+        </div>
+        <div class="no-results" id="noResults" hidden><span>⌕</span><h3>No matching examples</h3><p>Try another search or choose a different category.</p></div>
+      </div>
+    </section>
+
+    <section class="market-community">
+      <div class="wrap community-panel">
+        <div class="community-symbol">A<span>✦</span></div>
+        <div><div class="eyebrow eyebrow-blue">The Adale approach</div><h2>Discovery feels better<br>when community comes first.</h2><p>This preview explores a simple, welcoming marketplace style that can grow alongside the Adale app.</p></div>
+        <a class="button button-blue" href="index.html">Discover Adale <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 39 21.4 8.8c1-2.3 4.2-2.3 5.2 0L41 39h-8.4L24 19.7 15.9 39Z" fill="#6968f2"/><path d="M7 29.2c8.9 5.7 19.2 5 32.4-5.4" fill="none" stroke="#e5bc56" stroke-width="4.5" stroke-linecap="round"/></svg></span><span class="brand-word">ADALE</span></a><p>Connecting people.<br>Building communities.</p></div>
+      <div class="footer-column"><b>Explore</b><a href="index.html">Home</a><a href="marketplace.html">Marketplace preview</a><a href="contact.html">Contact support</a></div>
+      <div class="footer-column"><b>Information</b><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="delete-account.html">Account deletion</a></div>
+      <div class="footer-column"><b>Get in touch</b><a href="mailto:adalesupports@gmail.com">adalesupports@gmail.com</a><span class="footer-caption">We welcome your questions and feedback.</span></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© 2026 Adale. All rights reserved.</span><span>Designed with care by Adale.</span></div>
+  </footer>
+
+  <script>
+    (() => {
+      const search = document.getElementById('marketSearch');
+      const cards = Array.from(document.querySelectorAll('.listing-card'));
+      const filters = Array.from(document.querySelectorAll('.filter-chip'));
+      const count = document.getElementById('resultCount');
+      const empty = document.getElementById('noResults');
+      let activeCategory = 'all';
+
+      function updateListings() {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+          const matchesSearch = !query || (card.dataset.search + ' ' + card.textContent).toLowerCase().includes(query);
+          const show = matchesCategory && matchesSearch;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        count.textContent = visible + (visible === 1 ? ' example card' : ' example cards');
+        empty.hidden = visible !== 0;
+      }
+
+      filters.forEach((button) => {
+        button.addEventListener('click', () => {
+          activeCategory = button.dataset.filter;
+          filters.forEach((item) => {
+            const selected = item === button;
+            item.classList.toggle('active', selected);
+            item.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          });
+          updateListings();
+        });
+      });
+      search.addEventListener('input', updateListings);
+    })();
+  </script>
+</body>
+</html>
