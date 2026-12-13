@@ -91,7 +91,23 @@
       </div>
     </section>
 
-    <section class="market-community">
+
+    <dialog class="product-detail-dialog" id="productDetailDialog" aria-labelledby="detailProductName">
+      <button class="detail-close" id="detailClose" type="button" aria-label="Close product details">×</button>
+      <div class="detail-layout">
+        <div class="detail-image-wrap"><img id="detailProductImage" alt="" hidden><div id="detailImageFallback" class="detail-image-fallback">ADALE</div></div>
+        <div class="detail-copy">
+          <div class="eyebrow eyebrow-blue">ADALE TECHNOLOGIES MARKETPLACE</div>
+          <p class="detail-location" id="detailProductLocation"></p>
+          <h2 id="detailProductName"></h2>
+          <div class="detail-price" id="detailProductPrice"></div>
+          <p class="detail-description" id="detailProductDescription"></p>
+          <div class="detail-seller"><span class="seller-avatar seller-blue" id="detailSellerAvatar">A</span><div><small>Listed by</small><b id="detailSellerName"></b></div></div>
+          <p class="detail-note">For your safety, communicate with sellers through trusted Adale channels and never share passwords or verification codes.</p>
+        </div>
+      </div>
+    </dialog>
+\n    <section class="market-community">
       <div class="wrap community-panel">
         <div class="community-symbol">A<span>✦</span></div>
         <div><div class="eyebrow eyebrow-blue">The Adale approach</div><h2>Discovery feels better<br>when community comes first.</h2><p>This preview explores a simple, welcoming marketplace style that can grow alongside the Adale app.</p></div>
@@ -135,7 +151,7 @@
     const empty = $("noResults");
     const count = $("resultCount");
     const message = $("authMessage");
-    const sellForm = $("sellProductForm");
+    const sellForm = $("sellProductForm");\n    const detailDialog = $("productDetailDialog");
     let mode = "login";
     let allProducts = [];
 
@@ -165,6 +181,22 @@
       return String(value).toLowerCase().includes("etb") ? String(value) : "ETB " + value;
     }
 
+    function openProductDetails(product) {
+      $("detailProductName").textContent = product.name || "Untitled listing";
+      $("detailProductLocation").textContent = product.location || "Adale Marketplace";
+      $("detailProductPrice").textContent = formatPrice(product.price);
+      $("detailProductDescription").textContent = product.description || "No description provided.";
+      $("detailSellerName").textContent = product.sellerName || "Adale seller";
+      $("detailSellerAvatar").textContent = (product.sellerName || "A").trim().charAt(0).toUpperCase();
+      const image = $("detailProductImage");
+      if (product.imageUrl) { image.src = product.imageUrl; image.alt = product.name || "Product photo"; image.hidden = false; $("detailImageFallback").hidden = true; }
+      else { image.hidden = true; image.removeAttribute("src"); $("detailImageFallback").hidden = false; }
+      detailDialog.showModal();
+    }
+
+    $("detailClose").addEventListener("click", () => detailDialog.close());
+    detailDialog.addEventListener("click", (event) => { if (event.target === detailDialog) detailDialog.close(); });
+
     function renderProducts(products) {
       const query = search.value.trim().toLowerCase();
       const filtered = products.filter((p) => [p.name, p.description, p.location, p.sellerName, p.price]
@@ -172,7 +204,7 @@
       grid.replaceChildren();
       filtered.forEach((product) => {
         const card = document.createElement("article");
-        card.className = "listing-card";
+        card.className = "listing-card";\n        card.tabIndex = 0;\n        card.setAttribute("role", "button");\n        card.setAttribute("aria-label", "View details for " + (product.name || "marketplace item"));\n        card.addEventListener("click", () => openProductDetails(product));\n        card.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openProductDetails(product); } });
         const visual = document.createElement("div");
         visual.className = "listing-visual live-product-visual";
         if (product.imageUrl) {
