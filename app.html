@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Discover the ADALE App: messaging, groups, stories, posts, friends and notifications in one connected community app.">
+  <title>ADALE App — Connect, Share & Belong</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .app-page-hero{position:relative;overflow:hidden;padding:82px 0 76px;color:#fff;background:radial-gradient(ellipse at 88% 15%,rgba(229,188,86,.2),transparent 32%),linear-gradient(120deg,#102d68,#174b9a 65%,#263b83)}
+    .app-page-hero:after{position:absolute;right:-120px;bottom:-260px;width:520px;height:520px;border:1px solid #ffffff26;border-radius:50%;content:"";box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+    .app-page-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
+    .app-page-kicker{color:#f2d27c;font-size:.75rem;font-weight:900;letter-spacing:.18em}
+    .app-page-hero h1{max-width:650px;margin:14px 0;font-size:clamp(2.8rem,5.8vw,5rem);line-height:1.03;letter-spacing:-.06em}
+    .app-page-hero h1 span{color:#f2d27c}
+    .app-page-hero p{max-width:570px;color:#e0e8f8;font-size:1.05rem;line-height:1.8}
+    .app-page-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .app-page-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:11px 19px;border-radius:26px;font-size:.86rem;font-weight:850}
+    .app-page-primary{color:#152b59;background:linear-gradient(135deg,#f2d47f,#d9aa3d)}
+    .app-page-secondary{border:1px solid #ffffff55;color:#fff;background:#ffffff12}
+    .app-page-art{position:relative;display:grid;place-items:center;min-height:340px}
+    .app-page-orbit{position:absolute;width:300px;height:300px;border:1px solid #ffffff38;border-radius:50%;box-shadow:0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08}
+    .app-page-mark{position:relative;display:grid;place-items:center;width:205px;height:205px;border:1px solid #ffffff66;border-radius:42px;background:linear-gradient(145deg,#ffffff28,#ffffff0a);box-shadow:0 30px 70px #061b4b70;transform:rotate(-7deg)}
+    .app-page-mark svg{width:105px;height:110px}
+    .app-page-mark b{margin-top:-9px;color:#fff;font-size:1.65rem;letter-spacing:.12em}
+    .app-page-mark small{color:#f2d27c;font-family:Georgia,serif;font-style:italic}
+    .app-features{padding:76px 0 82px;background:#f7f9ff}
+    .app-features-heading{max-width:700px;margin:0 auto 35px;text-align:center}
+    .app-features-heading h2{margin:0;color:#10295b;font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.05em}
+    .app-features-heading h2 span{color:#174b9a}
+    .app-features-heading p{color:#5b6883}
+    .app-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .app-feature{min-height:205px;padding:23px;border:1px solid #e5eaf4;border-radius:19px;background:#fff;box-shadow:0 10px 28px #142f610c}
+    .app-feature-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#fff;background:linear-gradient(145deg,#1e5aaa,#102f70);font-size:1.35rem;font-weight:900}
+    .app-feature h3{margin:17px 0 6px;color:#142b59;font-size:1.08rem}
+    .app-feature p{margin:0;color:#5b6883;font-size:.86rem;line-height:1.65}
+    .app-page-cta{padding:64px 0;background:#fff}
+    .app-page-cta-inner{padding:42px 28px;border-radius:25px;text-align:center;color:#fff;background:radial-gradient(circle at 90% 0%,#e5bc5630,transparent 30%),linear-gradient(120deg,#102d68,#24266b)}
+    .app-page-cta h2{margin:0 0 8px;font-size:clamp(1.8rem,4vw,2.7rem)}
+    .app-page-cta p{color:#dce4f6}
+    .app-page-cta a{display:inline-flex;margin-top:12px;padding:12px 21px;border-radius:24px;color:#17254a;background:#e8c45f;font-weight:850}
+    @media(max-width:800px){.app-page-hero-grid{grid-template-columns:1fr;gap:10px}.app-page-hero-copy{text-align:center}.app-page-hero-copy p{margin-left:auto;margin-right:auto}.app-page-actions{justify-content:center}.app-page-art{min-height:270px}.app-page-mark{width:175px;height:175px}.app-page-mark svg{width:88px;height:92px}.app-feature-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.app-page-hero{padding:58px 0 45px}.app-page-hero h1{font-size:2.8rem}.app-features{padding:55px 0}.app-feature-grid{grid-template-columns:1fr}.app-feature{min-height:0}.app-page-cta{padding:45px 0}}
+  </style>
+</head>
+<body class="corp-site">
+  <header class="corp-header">
+    <div class="wrap corp-nav">
+      <a class="corp-brand" href="index.html" aria-label="Adale Technologies home">
+        <svg class="corp-logo" viewBox="0 0 74 76" aria-hidden="true"><path d="M7 68 31 10c2.4-5.8 9.8-5.8 12.2 0L68 68H51L37 32 22 68Z" fill="#174b9a"/><path d="M4 51C23 62 43 57 69 30" fill="none" stroke="#d9a72f" stroke-width="7" stroke-linecap="round"/></svg>
+        <span class="corp-brand-copy"><b>ADALE</b><strong>TECHNOLOGIES</strong><em>One Name, One Symbol</em></span>
+      </a>
+      <button class="corp-menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="corp-links" id="corpNav" aria-label="Main navigation">
+        <a href="index.html">Home</a><a class="corp-active" href="app.html">ADALE App</a><a href="marketplace.html">Marketplace</a><a href="index.html#services">Our Services</a><a href="index.html#download">Download</a>
+      </nav>
+      <a class="corp-contact" href="contact.html">✉ <span>Contact Us</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="app-page-hero">
+      <div class="wrap app-page-hero-grid">
+        <div class="app-page-hero-copy">
+          <span class="app-page-kicker">MEET THE ADALE APP</span>
+          <h1>One app. <span>Many ways</span> to connect.</h1>
+          <p>Stay close to friends, family and your community. Chat privately, create groups, share moments and discover what is happening around you — all in one place.</p>
+          <div class="app-page-actions"><a class="app-page-primary" href="index.html#download">Download information</a><a class="app-page-secondary" href="marketplace.html">Explore Marketplace</a></div>
+        </div>
+        <div class="app-page-art" aria-label="ADALE app brand mark">
+          <div class="app-page-orbit"></div>
+          <div class="app-page-mark"><svg viewBox="0 0 74 76" aria-hidden="true"><path d="M7 68 31 10c2.4-5.8 9.8-5.8 12.2 0L68 68H51L37 32 22 68Z" fill="#fff"/><path d="M4 51C23 62 43 57 69 30" fill="none" stroke="#e5bc56" stroke-width="7" stroke-linecap="round"/></svg><b>ADALE</b><small>One Name, One Symbol</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="app-features">
+      <div class="wrap">
+        <div class="app-features-heading"><span class="app-page-kicker">MADE TO BRING PEOPLE CLOSER</span><h2>Everything you need to <span>stay connected.</span></h2><p>Explore the ways ADALE helps people communicate, share and build community.</p></div>
+        <div class="app-feature-grid">
+          <article class="app-feature"><span class="app-feature-icon">✉</span><h3>Private Chat</h3><p>Send messages and stay in touch through personal conversations.</p></article>
+          <article class="app-feature"><span class="app-feature-icon">◎</span><h3>Group Chats</h3><p>Bring people together in groups and manage your group community.</p></article>
+          <article class="app-feature"><span class="app-feature-icon">▣</span><h3>Posts</h3><p>Share updates, thoughts and moments with your audience.</p></article>
+          <article class="app-feature"><span class="app-feature-icon">◉</span><h3>Stories</h3><p>Share short-lived moments and see stories from people you follow.</p></article>
+          <article class="app-feature"><span class="app-feature-icon">♧</span><h3>Friends</h3><p>Connect with people, follow accounts and grow your circle.</p></article>
+          <article class="app-feature"><span class="app-feature-icon">♢</span><h3>Notifications</h3><p>Keep up with new activity and important updates in your account.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="app-page-cta">
+      <div class="wrap"><div class="app-page-cta-inner"><h2>Your community is closer with ADALE.</h2><p>Discover the app and explore the wider ADALE experience.</p><a href="index.html#download">See download updates</a></div></div>
+    </section>
+  </main>
+  <footer class="corp-footer"><div class="wrap corp-footer-inner">
+    <a class="corp-footer-brand" href="index.html"><svg viewBox="0 0 74 76" aria-hidden="true"><path d="M7 68 31 10c2.4-5.8 9.8-5.8 12.2 0L68 68H51L37 32 22 68Z" fill="#fff"/><path d="M4 51C23 62 43 57 69 30" fill="none" stroke="#e5bc56" stroke-width="7" stroke-linecap="round"/></svg><span><b>ADALE</b><small>TECHNOLOGIES</small></span></a>
+    <nav><a href="privacy.html">Privacy Policy</a><i>|</i><a href="terms.html">Terms of Service</a><i>|</i><a href="contact.html">Contact</a></nav>
+    <small>© 2026 ADALE Technologies. All rights reserved.</small>
+  </div></footer>
+  <script>
+    const menuToggle=document.getElementById('menuToggle');const corpNav=document.getElementById('corpNav');
+    menuToggle.addEventListener('click',()=>{const open=corpNav.classList.toggle('corp-nav-open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
+  </script>
+</body>
+</html>
