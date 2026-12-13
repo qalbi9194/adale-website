@@ -36,7 +36,7 @@
           <label class="visually-hidden" for="marketSearch">Search example listings</label>
           <span aria-hidden="true">⌕</span>
           <input id="marketSearch" type="search" placeholder="Search items or categories…" autocomplete="off">
-          <span class="search-hint">Preview</span>
+          <span class="search-hint" id="searchHint">Live</span>
         </div>
         <div class="market-hero-meta"><span><i>✦</i> Explore by category</span><span><i>✦</i> Discover community finds</span><span><i>✦</i> A fresh Adale design</span></div>
         <div class="hero-decoration decor-circle"></div><div class="hero-decoration decor-diamond"></div>
@@ -45,45 +45,35 @@
 
     <section class="marketplace-content">
       <div class="wrap">
-        <div class="preview-notice"><span>ⓘ</span><p><strong>Design preview:</strong> These sample cards and prices are illustrative only. They are not live listings, seller accounts or offers for sale. Marketplace availability and features will be confirmed in the Adale app.</p></div>
+        <section class="market-auth" aria-labelledby="accountTitle">
+          <div class="market-auth-copy">
+            <div class="eyebrow eyebrow-blue">Your Adale account</div>
+            <h2 id="accountTitle">Sign in to explore live listings.</h2>
+            <p>Use the same email and password as your Adale app account. Your marketplace listings stay protected by Firebase security rules.</p>
+            <p class="auth-user-state" id="authUserState" aria-live="polite">Sign in or create an Adale account to view marketplace listings.</p>
+          </div>
+          <div class="market-auth-form">
+            <div class="auth-tabs" role="group" aria-label="Account action">
+              <button class="auth-tab active" type="button" id="loginTab" aria-pressed="true">Sign in</button>
+              <button class="auth-tab" type="button" id="registerTab" aria-pressed="false">Create account</button>
+            </div>
+            <form id="accountForm">
+              <label class="auth-field" id="nameField" hidden>Full name<input id="accountName" type="text" autocomplete="name" maxlength="60" placeholder="Your name"></label>
+              <label class="auth-field">Email address<input id="accountEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+              <label class="auth-field">Password<input id="accountPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+              <label class="auth-terms" id="termsField" hidden><input id="acceptTerms" type="checkbox"> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+              <button class="button button-blue auth-submit" id="authSubmit" type="submit">Sign in</button>
+              <button class="auth-logout" id="logoutButton" type="button" hidden>Sign out</button>
+              <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
         <div class="market-toolbar">
           <div><div class="eyebrow eyebrow-blue">Browse a little</div><h2>Explore categories</h2></div>
           <span class="result-count" id="resultCount" aria-live="polite">6 example cards</span>
         </div>
-        <div class="category-filters" role="group" aria-label="Filter example listings">
-          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All finds</button>
-          <button class="filter-chip" type="button" data-filter="electronics" aria-pressed="false">Electronics</button>
-          <button class="filter-chip" type="button" data-filter="fashion" aria-pressed="false">Fashion</button>
-          <button class="filter-chip" type="button" data-filter="home" aria-pressed="false">Home & living</button>
-          <button class="filter-chip" type="button" data-filter="services" aria-pressed="false">Services</button>
-        </div>
-
-        <div class="listing-grid" id="listingGrid">
-          <article class="listing-card" data-category="fashion" data-search="woven tote bag handmade fashion accessories">
-            <div class="listing-visual art-bag"><span class="visual-pill">STYLE FIND</span><span class="visual-index">01</span></div>
-            <div class="listing-info"><div class="listing-category">Fashion & accessories</div><h3>Everyday woven tote</h3><div class="listing-bottom"><span class="example-price">Example · ETB 1,200</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-gold">A</span><span>Example community seller</span></div></div>
-          </article>
-          <article class="listing-card" data-category="electronics" data-search="wireless headphones audio electronics music">
-            <div class="listing-visual art-headphones"><span class="visual-pill">TECH FIND</span><span class="visual-index">02</span></div>
-            <div class="listing-info"><div class="listing-category">Electronics</div><h3>Wireless audio set</h3><div class="listing-bottom"><span class="example-price">Example · ETB 3,800</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-blue">A</span><span>Example community seller</span></div></div>
-          </article>
-          <article class="listing-card" data-category="home" data-search="minimal desk lamp light home decor">
-            <div class="listing-visual art-lamp"><span class="visual-pill">HOME FIND</span><span class="visual-index">03</span></div>
-            <div class="listing-info"><div class="listing-category">Home & living</div><h3>Soft glow desk lamp</h3><div class="listing-bottom"><span class="example-price">Example · ETB 2,450</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-purple">A</span><span>Example community seller</span></div></div>
-          </article>
-          <article class="listing-card" data-category="home" data-search="ceramic vase plant pot decor home living">
-            <div class="listing-visual art-vase"><span class="visual-pill">HOME FIND</span><span class="visual-index">04</span></div>
-            <div class="listing-info"><div class="listing-category">Home & living</div><h3>Modern ceramic vase</h3><div class="listing-bottom"><span class="example-price">Example · ETB 980</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-green">A</span><span>Example community seller</span></div></div>
-          </article>
-          <article class="listing-card" data-category="electronics" data-search="phone stand mobile desk accessory electronics">
-            <div class="listing-visual art-phone"><span class="visual-pill">TECH FIND</span><span class="visual-index">05</span></div>
-            <div class="listing-info"><div class="listing-category">Electronics</div><h3>Foldable phone stand</h3><div class="listing-bottom"><span class="example-price">Example · ETB 620</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-gold">A</span><span>Example community seller</span></div></div>
-          </article>
-          <article class="listing-card" data-category="services" data-search="creative design service poster logo illustration">
-            <div class="listing-visual art-service"><span class="visual-pill">COMMUNITY SKILL</span><span class="visual-index">06</span></div>
-            <div class="listing-info"><div class="listing-category">Services</div><h3>Creative design service</h3><div class="listing-bottom"><span class="example-price">Example · Ask for details</span><span class="listing-arrow">↗</span></div><div class="seller-line"><span class="seller-avatar seller-blue">A</span><span>Example community seller</span></div></div>
-          </article>
-        </div>
+        <p class="listing-intro" id="listingIntro">Live listings from the Adale community.</p>
+        <div class="listing-grid" id="listingGrid" aria-live="polite"></div>
         <div class="no-results" id="noResults" hidden><span>⌕</span><h3>No matching examples</h3><p>Try another search or choose a different category.</p></div>
       </div>
     </section>
@@ -107,42 +97,216 @@
     <div class="wrap footer-bottom"><span>© 2026 Adale. All rights reserved.</span><span>Designed with care by Adale.</span></div>
   </footer>
 
-  <script>
-    (() => {
-      const search = document.getElementById('marketSearch');
-      const cards = Array.from(document.querySelectorAll('.listing-card'));
-      const filters = Array.from(document.querySelectorAll('.filter-chip'));
-      const count = document.getElementById('resultCount');
-      const empty = document.getElementById('noResults');
-      let activeCategory = 'all';
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    import { getFirestore, collection, getDocs, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-      function updateListings() {
-        const query = search.value.trim().toLowerCase();
-        let visible = 0;
-        cards.forEach((card) => {
-          const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
-          const matchesSearch = !query || (card.dataset.search + ' ' + card.textContent).toLowerCase().includes(query);
-          const show = matchesCategory && matchesSearch;
-          card.hidden = !show;
-          if (show) visible += 1;
-        });
-        count.textContent = visible + (visible === 1 ? ' example card' : ' example cards');
-        empty.hidden = visible !== 0;
-      }
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwcS3-caGxLdsBS5ZJsWJ3Rk8paWdH3ZM",
+      authDomain: "adale-d4be5.firebaseapp.com",
+      projectId: "adale-d4be5",
+      storageBucket: "adale-d4be5.firebasestorage.app",
+      messagingSenderId: "314561992814",
+      appId: "1:314561992814:web:fab5cc54baf9a4cfb6ae7f",
+      measurementId: "G-FXSLPVW10Y"
+    };
 
-      filters.forEach((button) => {
-        button.addEventListener('click', () => {
-          activeCategory = button.dataset.filter;
-          filters.forEach((item) => {
-            const selected = item === button;
-            item.classList.toggle('active', selected);
-            item.setAttribute('aria-pressed', selected ? 'true' : 'false');
-          });
-          updateListings();
-        });
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+    const form = $("accountForm");
+    const grid = $("listingGrid");
+    const search = $("marketSearch");
+    const empty = $("noResults");
+    const count = $("resultCount");
+    const message = $("authMessage");
+    let mode = "login";
+    let allProducts = [];
+
+    function setMessage(text, error = false) {
+      message.textContent = text;
+      message.classList.toggle("error", error);
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const registering = mode === "register";
+      $("nameField").hidden = !registering;
+      $("termsField").hidden = !registering;
+      $("accountName").required = registering;
+      $("acceptTerms").required = registering;
+      $("accountPassword").autocomplete = registering ? "new-password" : "current-password";
+      $("loginTab").classList.toggle("active", !registering);
+      $("registerTab").classList.toggle("active", registering);
+      $("loginTab").setAttribute("aria-pressed", String(!registering));
+      $("registerTab").setAttribute("aria-pressed", String(registering));
+      $("authSubmit").textContent = registering ? "Create account" : "Sign in";
+      $("accountTitle").textContent = registering ? "Join the Adale community." : "Sign in to explore live listings.";
+      setMessage("");
+    }
+
+    function formatPrice(value) {
+      if (value === undefined || value === null || String(value).trim() === "") return "Contact seller for price";
+      return String(value).toLowerCase().includes("etb") ? String(value) : "ETB " + value;
+    }
+
+    function renderProducts(products) {
+      const query = search.value.trim().toLowerCase();
+      const filtered = products.filter((p) => [p.name, p.description, p.location, p.sellerName, p.price]
+        .some((v) => String(v ?? "").toLowerCase().includes(query)));
+      grid.replaceChildren();
+      filtered.forEach((product) => {
+        const card = document.createElement("article");
+        card.className = "listing-card";
+        const visual = document.createElement("div");
+        visual.className = "listing-visual live-product-visual";
+        if (product.imageUrl) {
+          const img = document.createElement("img");
+          img.src = product.imageUrl;
+          img.alt = product.name || "Adale marketplace item";
+          img.loading = "lazy";
+          img.referrerPolicy = "no-referrer";
+          visual.append(img);
+        } else {
+          const placeholder = document.createElement("span");
+          placeholder.textContent = "ADALE";
+          placeholder.className = "product-placeholder";
+          visual.append(placeholder);
+        }
+        const info = document.createElement("div");
+        info.className = "listing-info";
+        const category = document.createElement("div");
+        category.className = "listing-category";
+        category.textContent = product.location || "Adale Marketplace";
+        const title = document.createElement("h3");
+        title.textContent = product.name || "Untitled listing";
+        const bottom = document.createElement("div");
+        bottom.className = "listing-bottom";
+        const price = document.createElement("span");
+        price.className = "example-price";
+        price.textContent = formatPrice(product.price);
+        bottom.append(price);
+        const desc = document.createElement("p");
+        desc.className = "product-description";
+        desc.textContent = product.description || "";
+        const seller = document.createElement("div");
+        seller.className = "seller-line";
+        const avatar = document.createElement("span");
+        avatar.className = "seller-avatar seller-blue";
+        avatar.textContent = (product.sellerName || "A").trim().charAt(0).toUpperCase();
+        const sellerName = document.createElement("span");
+        sellerName.textContent = product.sellerName || "Adale seller";
+        seller.append(avatar, sellerName);
+        info.append(category, title, bottom, desc, seller);
+        card.append(visual, info);
+        grid.append(card);
       });
-      search.addEventListener('input', updateListings);
-    })();
+      count.textContent = filtered.length + (filtered.length === 1 ? " live listing" : " live listings");
+      empty.hidden = filtered.length !== 0;
+    }
+
+    async function loadProducts() {
+      $("listingIntro").textContent = "Loading live listings from Adale…";
+      try {
+        const snapshot = await getDocs(collection(db, "products"));
+        allProducts = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+        allProducts.sort((a, b) => {
+          const aTime = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+          const bTime = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+          return bTime - aTime;
+        });
+        $("listingIntro").textContent = "Live listings from the Adale community.";
+        renderProducts(allProducts);
+      } catch (error) {
+        $("listingIntro").textContent = "We couldn't load listings. Please try again.";
+        setMessage(error.code === "permission-denied"
+          ? "Your account is signed in, but Firestore rules did not allow reading marketplace listings."
+          : "Could not load marketplace listings. Check your connection and try again.", true);
+        console.error("Adale Marketplace load error:", error);
+      }
+    }
+
+    $("loginTab").addEventListener("click", () => setMode("login"));
+    $("registerTab").addEventListener("click", () => setMode("register"));
+    search.addEventListener("input", () => renderProducts(allProducts));
+    $("logoutButton").addEventListener("click", async () => {
+      try { await signOut(auth); setMessage("You have signed out."); }
+      catch (error) { setMessage("Could not sign out. Please try again.", true); }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = $("accountEmail").value.trim();
+      const password = $("accountPassword").value;
+      const submit = $("authSubmit");
+      submit.disabled = true;
+      setMessage(mode === "register" ? "Creating your Adale account…" : "Signing in…");
+      try {
+        if (mode === "register") {
+          const name = $("accountName").value.trim();
+          if (!$("acceptTerms").checked) throw new Error("Please accept the Terms of Service and Privacy Policy.");
+          const credential = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(credential.user, { displayName: name });
+          const now = serverTimestamp();
+          await setDoc(doc(db, "users", credential.user.uid), {
+            uid: credential.user.uid,
+            name,
+            createdAt: now,
+            accountRiskStatus: "normal",
+            accountRiskReasons: [],
+            acceptedTerms: true,
+            termsAcceptedAt: now,
+            termsVersion: "1.0",
+            privacyPolicyVersion: "1.0"
+          }, { merge: true });
+          await setDoc(doc(db, "userPrivate", credential.user.uid), {
+            email,
+            emailVerified: credential.user.emailVerified,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
+          setMessage("Account created. Loading your marketplace…");
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          setMessage("Signed in. Loading your marketplace…");
+        }
+      } catch (error) {
+        const messages = {
+          "auth/invalid-credential": "Email or password is incorrect.",
+          "auth/email-already-in-use": "An account already exists with this email. Please sign in.",
+          "auth/weak-password": "Choose a stronger password with at least 6 characters.",
+          "auth/invalid-email": "Please enter a valid email address.",
+          "auth/network-request-failed": "Network error. Check your internet connection."
+        };
+        setMessage(messages[error.code] || error.message || "Something went wrong. Please try again.", true);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        $("authUserState").textContent = "Signed in as " + (user.displayName || user.email) + ".";
+        form.hidden = true;
+        $("loginTab").hidden = true;
+        $("registerTab").hidden = true;
+        $("logoutButton").hidden = false;
+        $("searchHint").textContent = "Live";
+        await loadProducts();
+      } else {
+        $("authUserState").textContent = "Sign in or create an Adale account to view marketplace listings.";
+        form.hidden = false;
+        $("loginTab").hidden = false;
+        $("registerTab").hidden = false;
+        $("logoutButton").hidden = true;
+        $("listingIntro").textContent = "Sign in to view live listings from the Adale community.";
+        grid.replaceChildren();
+        count.textContent = "Sign in required";
+        empty.hidden = true;
+        allProducts = [];
+      }
+    });
   </script>
 </body>
 </html>
