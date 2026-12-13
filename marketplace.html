@@ -11,7 +11,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .market-chat-dialog{width:min(620px,calc(100% - 28px));max-height:min(760px,90vh);padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-chat-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-chat-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:#111b3b;color:#fff}.market-chat-head h2{margin:0;font-size:1.12rem}.market-chat-head p{margin:4px 0 0;color:#d7def7;font-size:.85rem}.market-chat-close{border:0;background:#ffffff20;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}.market-chat-messages{height:min(440px,55vh);overflow:auto;padding:18px;background:#f5f7fc;display:flex;flex-direction:column;gap:10px}.market-chat-empty{margin:auto;text-align:center;color:#66708b;font-size:.92rem}.market-chat-bubble{max-width:82%;padding:10px 13px;border-radius:15px;background:#fff;border:1px solid #e5e9f3;overflow-wrap:anywhere;align-self:flex-start}.market-chat-bubble.mine{align-self:flex-end;background:#e9eaff;border-color:#d9dcff}.market-chat-sender{display:block;margin-bottom:4px;color:#58628a;font-size:.72rem;font-weight:700}.market-chat-time{display:block;margin-top:5px;color:#7b849d;font-size:.68rem;text-align:right}.market-chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid #e8ebf3;background:#fff}.market-chat-form textarea{flex:1;min-width:0;resize:vertical;min-height:44px;max-height:120px;border:1px solid #d8deed;border-radius:12px;padding:11px;font:inherit}.market-chat-form button{border:0;border-radius:12px;padding:0 18px;background:#5146e5;color:#fff;font-weight:700;cursor:pointer}.market-chat-form button:disabled{opacity:.55;cursor:not-allowed}.market-chat-status{padding:0 16px 12px;margin:0;color:#68728c;font-size:.8rem}.market-chat-status.error{color:#b42318}.detail-message-button{margin-top:15px;width:100%;min-height:46px;border:0;border-radius:12px;background:#5146e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.detail-message-button:disabled{opacity:.55;cursor:not-allowed}.market-inbox-button{border:1px solid #d8def0;border-radius:12px;background:#fff;color:#25335e;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.market-inbox-dialog{width:min(620px,calc(100% - 28px));max-height:min(760px,90vh);padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-inbox-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-inbox-list{padding:12px;max-height:65vh;overflow:auto}.market-inbox-item{display:flex;width:100%;align-items:center;gap:12px;padding:14px;border:0;border-bottom:1px solid #edf0f7;background:#fff;text-align:left;cursor:pointer}.market-inbox-item:hover{background:#f6f7ff}.market-inbox-avatar{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#e9eaff;color:#5146e5;font-weight:800}.market-inbox-copy{min-width:0;flex:1}.market-inbox-copy strong{display:block;color:#182344}.market-inbox-preview{display:block;overflow:hidden;color:#68728c;font-size:.84rem;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}.market-inbox-date{color:#7b849d;font-size:.72rem;white-space:nowrap}.market-inbox-unread{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:#5146e5;color:#fff;font-size:.7rem;font-weight:800}.market-inbox-empty{padding:38px 18px;text-align:center;color:#68728c}.market-profile-dialog{width:min(440px,calc(100% - 28px));padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-profile-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-profile-content{padding:0 24px 26px;text-align:center}.market-profile-cover{height:142px;margin:0 -24px 0;background:linear-gradient(135deg,#5146e5,#263c87 60%,#e5bc56);overflow:hidden}.market-profile-cover img{width:100%;height:100%;object-fit:cover;display:block}.market-profile-avatar{width:100px;height:100px;margin:-50px auto 14px;position:relative;border:4px solid #fff;border-radius:50%;object-fit:cover;background:#e9eaff;color:#5146e5;display:grid;place-items:center;font-size:2rem;font-weight:800}.market-profile-name{margin:0;color:#17213f;font-size:1.35rem}.market-profile-bio{margin:10px 0;color:#5d6782;white-space:pre-wrap;overflow-wrap:anywhere}.market-profile-location{margin:8px 0;color:#68728c;font-size:.88rem}.market-profile-joined{margin:8px 0;color:#8790a5;font-size:.78rem}.market-profile-open{border:0;border-radius:11px;padding:10px 15px;background:#5146e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.market-profile-view{border:1px solid #ffffff55;border-radius:10px;padding:8px 12px;background:#ffffff18;color:#fff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}.my-listings-dialog{width:min(760px,calc(100% - 28px));max-height:88vh;overflow:auto;padding:0;border:1px solid #dfe4f2;border-radius:20px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.my-listings-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.my-listings-content{padding:16px;display:grid;gap:12px}.my-listing-row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;border:1px solid #e8ebf4;border-radius:14px}.my-listing-row img{width:84px;height:84px;object-fit:cover;border-radius:10px}.my-listing-title{font-weight:800;margin:0 0 5px}.my-listing-meta{font-size:.85rem;color:#66708a;margin:0}.my-listing-actions{display:flex;gap:7px;flex-wrap:wrap}.my-listing-actions button,.my-listing-editor button{border:0;border-radius:9px;padding:8px 11px;font-weight:700;cursor:pointer}.my-listing-edit{background:#eef0ff;color:#5146e5}.my-listing-delete{background:#fff0f0;color:#b42318}.my-listing-editor{grid-column:1/-1;display:grid;gap:9px;padding-top:10px;border-top:1px solid #edf0f7}.my-listing-editor input,.my-listing-editor textarea{width:100%;padding:10px;border:1px solid #dfe4f2;border-radius:9px;font:inherit}.my-listing-editor button{background:#5146e5;color:#fff}.my-listings-empty{text-align:center;padding:26px;color:#68728c}@media(max-width:560px){.my-listing-row{grid-template-columns:64px minmax(0,1fr)}.my-listing-row img{width:64px;height:64px}.my-listing-actions{grid-column:1/-1}}.market-profile-stats{display:flex;justify-content:center;gap:12px;margin:18px 0}.market-profile-stat{min-width:112px;border:1px solid #e4e8f3;border-radius:12px;padding:10px 14px;background:#fff;color:#25335e;font:inherit;cursor:pointer}.market-profile-stat strong{display:block;font-size:1.05rem;color:#17213f}.market-profile-stat span{font-size:.78rem;color:#68728c}.market-follow-list-dialog{width:min(440px,calc(100% - 28px));max-height:min(620px,86vh);padding:0;border:1px solid #dfe4f2;border-radius:20px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-follow-list-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-follow-list{padding:10px 16px;max-height:65vh;overflow:auto}.market-follow-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #edf0f7}.market-follow-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#e9eaff;color:#5146e5;font-weight:800}.market-follow-name{font-weight:700;color:#17213f}
+.market-category-filter{margin-top:14px;max-width:260px}.market-category-filter select,.sell-form select{width:100%;min-height:44px;padding:10px 13px;border:1px solid #d8deed;border-radius:12px;background:#fff;color:#25335e;font:inherit}.listing-category-tag{display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:999px;background:#eef0ff;color:#5146e5;font-size:.72rem;font-weight:800}
+        .market-chat-dialog{width:min(620px,calc(100% - 28px));max-height:min(760px,90vh);padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-chat-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-chat-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:#111b3b;color:#fff}.market-chat-head h2{margin:0;font-size:1.12rem}.market-chat-head p{margin:4px 0 0;color:#d7def7;font-size:.85rem}.market-chat-close{border:0;background:#ffffff20;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}.market-chat-messages{height:min(440px,55vh);overflow:auto;padding:18px;background:#f5f7fc;display:flex;flex-direction:column;gap:10px}.market-chat-empty{margin:auto;text-align:center;color:#66708b;font-size:.92rem}.market-chat-bubble{max-width:82%;padding:10px 13px;border-radius:15px;background:#fff;border:1px solid #e5e9f3;overflow-wrap:anywhere;align-self:flex-start}.market-chat-bubble.mine{align-self:flex-end;background:#e9eaff;border-color:#d9dcff}.market-chat-sender{display:block;margin-bottom:4px;color:#58628a;font-size:.72rem;font-weight:700}.market-chat-time{display:block;margin-top:5px;color:#7b849d;font-size:.68rem;text-align:right}.market-chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid #e8ebf3;background:#fff}.market-chat-form textarea{flex:1;min-width:0;resize:vertical;min-height:44px;max-height:120px;border:1px solid #d8deed;border-radius:12px;padding:11px;font:inherit}.market-chat-form button{border:0;border-radius:12px;padding:0 18px;background:#5146e5;color:#fff;font-weight:700;cursor:pointer}.market-chat-form button:disabled{opacity:.55;cursor:not-allowed}.market-chat-status{padding:0 16px 12px;margin:0;color:#68728c;font-size:.8rem}.market-chat-status.error{color:#b42318}.detail-message-button{margin-top:15px;width:100%;min-height:46px;border:0;border-radius:12px;background:#5146e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.detail-message-button:disabled{opacity:.55;cursor:not-allowed}.market-inbox-button{border:1px solid #d8def0;border-radius:12px;background:#fff;color:#25335e;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.market-inbox-dialog{width:min(620px,calc(100% - 28px));max-height:min(760px,90vh);padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-inbox-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-inbox-list{padding:12px;max-height:65vh;overflow:auto}.market-inbox-item{display:flex;width:100%;align-items:center;gap:12px;padding:14px;border:0;border-bottom:1px solid #edf0f7;background:#fff;text-align:left;cursor:pointer}.market-inbox-item:hover{background:#f6f7ff}.market-inbox-avatar{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#e9eaff;color:#5146e5;font-weight:800}.market-inbox-copy{min-width:0;flex:1}.market-inbox-copy strong{display:block;color:#182344}.market-inbox-preview{display:block;overflow:hidden;color:#68728c;font-size:.84rem;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}.market-inbox-date{color:#7b849d;font-size:.72rem;white-space:nowrap}.market-inbox-unread{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:#5146e5;color:#fff;font-size:.7rem;font-weight:800}.market-inbox-empty{padding:38px 18px;text-align:center;color:#68728c}.market-profile-dialog{width:min(440px,calc(100% - 28px));padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-profile-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-profile-content{padding:0 24px 26px;text-align:center}.market-profile-cover{height:142px;margin:0 -24px 0;background:linear-gradient(135deg,#5146e5,#263c87 60%,#e5bc56);overflow:hidden}.market-profile-cover img{width:100%;height:100%;object-fit:cover;display:block}.market-profile-avatar{width:100px;height:100px;margin:-50px auto 14px;position:relative;border:4px solid #fff;border-radius:50%;object-fit:cover;background:#e9eaff;color:#5146e5;display:grid;place-items:center;font-size:2rem;font-weight:800}.market-profile-name{margin:0;color:#17213f;font-size:1.35rem}.market-profile-bio{margin:10px 0;color:#5d6782;white-space:pre-wrap;overflow-wrap:anywhere}.market-profile-location{margin:8px 0;color:#68728c;font-size:.88rem}.market-profile-joined{margin:8px 0;color:#8790a5;font-size:.78rem}.market-profile-open{border:0;border-radius:11px;padding:10px 15px;background:#5146e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.market-profile-view{border:1px solid #ffffff55;border-radius:10px;padding:8px 12px;background:#ffffff18;color:#fff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}.my-listings-dialog{width:min(760px,calc(100% - 28px));max-height:88vh;overflow:auto;padding:0;border:1px solid #dfe4f2;border-radius:20px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.my-listings-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.my-listings-content{padding:16px;display:grid;gap:12px}.my-listing-row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;border:1px solid #e8ebf4;border-radius:14px}.my-listing-row img{width:84px;height:84px;object-fit:cover;border-radius:10px}.my-listing-title{font-weight:800;margin:0 0 5px}.my-listing-meta{font-size:.85rem;color:#66708a;margin:0}.my-listing-actions{display:flex;gap:7px;flex-wrap:wrap}.my-listing-actions button,.my-listing-editor button{border:0;border-radius:9px;padding:8px 11px;font-weight:700;cursor:pointer}.my-listing-edit{background:#eef0ff;color:#5146e5}.my-listing-delete{background:#fff0f0;color:#b42318}.my-listing-editor{grid-column:1/-1;display:grid;gap:9px;padding-top:10px;border-top:1px solid #edf0f7}.my-listing-editor input,.my-listing-editor textarea{width:100%;padding:10px;border:1px solid #dfe4f2;border-radius:9px;font:inherit}.my-listing-editor button{background:#5146e5;color:#fff}.my-listings-empty{text-align:center;padding:26px;color:#68728c}@media(max-width:560px){.my-listing-row{grid-template-columns:64px minmax(0,1fr)}.my-listing-row img{width:64px;height:64px}.my-listing-actions{grid-column:1/-1}}.market-profile-stats{display:flex;justify-content:center;gap:12px;margin:18px 0}.market-profile-stat{min-width:112px;border:1px solid #e4e8f3;border-radius:12px;padding:10px 14px;background:#fff;color:#25335e;font:inherit;cursor:pointer}.market-profile-stat strong{display:block;font-size:1.05rem;color:#17213f}.market-profile-stat span{font-size:.78rem;color:#68728c}.market-follow-list-dialog{width:min(440px,calc(100% - 28px));max-height:min(620px,86vh);padding:0;border:1px solid #dfe4f2;border-radius:20px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-follow-list-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-follow-list{padding:10px 16px;max-height:65vh;overflow:auto}.market-follow-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #edf0f7}.market-follow-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#e9eaff;color:#5146e5;font-weight:800}.market-follow-name{font-weight:700;color:#17213f}
   </style>
 </head>
 <body>
@@ -40,6 +41,23 @@
           <span aria-hidden="true">⌕</span>
           <input id="marketSearch" type="search" placeholder="Search listings, sellers or locations…" autocomplete="off">
           <span class="search-hint" id="searchHint">Live</span>
+        </div>
+        <div class="market-category-filter">
+          <label class="visually-hidden" for="marketCategoryFilter">Filter by category</label>
+          <select id="marketCategoryFilter" aria-label="Filter listings by category">
+            <option value="all">All categories</option>
+            <option value="Mobile Phones">Mobile Phones</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Vehicles">Vehicles</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Home & Kitchen">Home &amp; Kitchen</option>
+            <option value="Beauty & Health">Beauty &amp; Health</option>
+            <option value="Sports & Outdoors">Sports &amp; Outdoors</option>
+            <option value="Books & Education">Books &amp; Education</option>
+            <option value="Services">Services</option>
+            <option value="Other">Other</option>
+          </select>
         </div>
         <div class="market-hero-meta"><span><i>✦</i> Explore by category</span><span><i>✦</i> Discover community finds</span><span><i>✦</i> A fresh Adale design</span></div>
         <div class="hero-decoration decor-circle"></div><div class="hero-decoration decor-diamond"></div>
@@ -75,6 +93,7 @@
           <div><div class="eyebrow eyebrow-blue">Sell with Adale</div><h2 id="sellTitle">List a new item</h2><p>Share an item with the Adale community.</p></div>
           <form id="sellProductForm" class="sell-form">
             <label class="auth-field">Product name<input id="sellName" required maxlength="100" placeholder="e.g. Phone"></label>
+            <label class="auth-field">Category<select id="sellCategory" required><option value="">Choose a category</option><option>Mobile Phones</option><option>Electronics</option><option>Fashion</option><option>Vehicles</option><option>Furniture</option><option>Home &amp; Kitchen</option><option>Beauty &amp; Health</option><option>Sports &amp; Outdoors</option><option>Books &amp; Education</option><option>Services</option><option>Other</option></select></label>
             <label class="auth-field">Price (ETB)<input id="sellPrice" required maxlength="40" placeholder="e.g. 15000"></label>
             <label class="auth-field">Description<textarea id="sellDescription" required maxlength="1500" rows="3" placeholder="Describe your item"></textarea></label>
             <label class="auth-field">Location<input id="sellLocation" required maxlength="100" placeholder="City or area"></label>
@@ -759,8 +778,14 @@
 
     function renderProducts(products) {
       const query = search.value.trim().toLowerCase();
-      const filtered = products.filter((p) => [p.name, p.description, p.location, p.sellerName, p.price]
-        .some((v) => String(v ?? "").toLowerCase().includes(query)));
+      const selectedCategory = $("marketCategoryFilter").value;
+      const filtered = products.filter((p) => {
+        const matchesText = [p.name, p.description, p.location, p.sellerName, p.price, p.category]
+          .some((v) => String(v ?? "").toLowerCase().includes(query));
+        const matchesCategory = selectedCategory === "all"
+          || (p.category || "Other") === selectedCategory;
+        return matchesText && matchesCategory;
+      });
       grid.replaceChildren();
       filtered.forEach((product) => {
         const card = document.createElement("article");
@@ -790,6 +815,9 @@
         const category = document.createElement("div");
         category.className = "listing-category";
         category.textContent = product.location || "Adale Marketplace";
+        const categoryTag = document.createElement("span");
+        categoryTag.className = "listing-category-tag";
+        categoryTag.textContent = product.category || "Other";
         const title = document.createElement("h3");
         title.textContent = product.name || "Untitled listing";
         const bottom = document.createElement("div");
@@ -809,7 +837,7 @@
         const sellerName = document.createElement("span");
         sellerName.textContent = product.sellerName || "Adale seller";
         seller.append(avatar, sellerName);
-        info.append(category, title, bottom, desc, seller);
+        info.append(category, categoryTag, title, bottom, desc, seller);
         card.append(visual, info);
         grid.append(card);
       });
@@ -882,6 +910,16 @@
           nameInput.maxLength = 100;
           nameInput.setAttribute("aria-label", "Product name");
           nameInput.value = product.name || "";
+          const categoryInput = document.createElement("select");
+          categoryInput.required = true;
+          categoryInput.setAttribute("aria-label", "Category");
+          ["Mobile Phones","Electronics","Fashion","Vehicles","Furniture","Home & Kitchen","Beauty & Health","Sports & Outdoors","Books & Education","Services","Other"].forEach((categoryName) => {
+            const option = document.createElement("option");
+            option.value = categoryName;
+            option.textContent = categoryName;
+            categoryInput.append(option);
+          });
+          categoryInput.value = product.category || "Other";
           const priceInput = document.createElement("input");
           priceInput.required = true;
           priceInput.maxLength = 40;
@@ -903,7 +941,7 @@
           save.textContent = "Save changes";
           const status = document.createElement("p");
           status.className = "my-listing-meta";
-          editor.append(nameInput, priceInput, locationInput, descriptionInput, save, status);
+          editor.append(nameInput, categoryInput, priceInput, locationInput, descriptionInput, save, status);
           row.append(editor);
           edit.addEventListener("click", () => { editor.hidden = !editor.hidden; });
           editor.addEventListener("submit", async (event) => {
@@ -914,12 +952,14 @@
             try {
               await updateDoc(doc(db, "products", product.id), {
                 name: nameInput.value.trim(),
+                category: categoryInput.value,
                 price: priceInput.value.trim(),
                 location: locationInput.value.trim(),
                 description: descriptionInput.value.trim()
               });
               Object.assign(product, {
                 name: nameInput.value.trim(),
+                category: categoryInput.value,
                 price: priceInput.value.trim(),
                 location: locationInput.value.trim(),
                 description: descriptionInput.value.trim()
@@ -1042,6 +1082,7 @@
         }
         await addDoc(collection(db, "products"), {
           name: $("sellName").value.trim(),
+          category: $("sellCategory").value,
           price: $("sellPrice").value.trim(),
           description: $("sellDescription").value.trim(),
           location: $("sellLocation").value.trim(),
@@ -1069,6 +1110,7 @@
     $("loginTab").addEventListener("click", () => setMode("login"));
     $("registerTab").addEventListener("click", () => setMode("register"));
     search.addEventListener("input", () => renderProducts(allProducts));
+    $("marketCategoryFilter").addEventListener("change", () => renderProducts(allProducts));
     $("logoutButton").addEventListener("click", async () => {
       try { await signOut(auth); setMessage("You have signed out."); }
       catch (error) { setMessage("Could not sign out. Please try again.", true); }
