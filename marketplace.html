@@ -136,7 +136,6 @@
       $("nameField").hidden = !registering;
       $("termsField").hidden = !registering;
       $("accountName").required = registering;
-      $("acceptTerms").required = registering;
       $("accountPassword").autocomplete = registering ? "new-password" : "current-password";
       $("loginTab").classList.toggle("active", !registering);
       $("registerTab").classList.toggle("active", registering);
