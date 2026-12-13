@@ -10,6 +10,9 @@
   <title>ADALE Technologies | Marketplace</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .market-chat-dialog{width:min(620px,calc(100% - 28px));max-height:min(760px,90vh);padding:0;border:1px solid #dfe4f2;border-radius:22px;color:#17213f;box-shadow:0 24px 80px #101a3b35}.market-chat-dialog::backdrop{background:#101a3b99;backdrop-filter:blur(4px)}.market-chat-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:#111b3b;color:#fff}.market-chat-head h2{margin:0;font-size:1.12rem}.market-chat-head p{margin:4px 0 0;color:#d7def7;font-size:.85rem}.market-chat-close{border:0;background:#ffffff20;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}.market-chat-messages{height:min(440px,55vh);overflow:auto;padding:18px;background:#f5f7fc;display:flex;flex-direction:column;gap:10px}.market-chat-empty{margin:auto;text-align:center;color:#66708b;font-size:.92rem}.market-chat-bubble{max-width:82%;padding:10px 13px;border-radius:15px;background:#fff;border:1px solid #e5e9f3;overflow-wrap:anywhere;align-self:flex-start}.market-chat-bubble.mine{align-self:flex-end;background:#e9eaff;border-color:#d9dcff}.market-chat-sender{display:block;margin-bottom:4px;color:#58628a;font-size:.72rem;font-weight:700}.market-chat-time{display:block;margin-top:5px;color:#7b849d;font-size:.68rem;text-align:right}.market-chat-form{display:flex;gap:9px;padding:14px;border-top:1px solid #e8ebf3;background:#fff}.market-chat-form textarea{flex:1;min-width:0;resize:vertical;min-height:44px;max-height:120px;border:1px solid #d8deed;border-radius:12px;padding:11px;font:inherit}.market-chat-form button{border:0;border-radius:12px;padding:0 18px;background:#5146e5;color:#fff;font-weight:700;cursor:pointer}.market-chat-form button:disabled{opacity:.55;cursor:not-allowed}.market-chat-status{padding:0 16px 12px;margin:0;color:#68728c;font-size:.8rem}.market-chat-status.error{color:#b42318}.detail-message-button{margin-top:15px;width:100%;min-height:46px;border:0;border-radius:12px;background:#5146e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.detail-message-button:disabled{opacity:.55;cursor:not-allowed}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -104,10 +107,19 @@
           <p class="detail-description" id="detailProductDescription"></p>
           <div class="detail-seller"><span class="seller-avatar seller-blue" id="detailSellerAvatar">A</span><div><small>Listed by</small><b id="detailSellerName"></b></div></div>
           <p class="detail-note">For your safety, communicate with sellers through trusted Adale channels and never share passwords or verification codes.</p>
+          <button class="detail-message-button" id="messageSellerButton" type="button">Message seller</button>
         </div>
       </div>
     </dialog>
-\n    <section class="market-community">
+
+    <dialog class="market-chat-dialog" id="marketChatDialog" aria-labelledby="marketChatTitle">
+      <div class="market-chat-head"><div><h2 id="marketChatTitle">Adale Messenger</h2><p id="marketChatSubtitle">Private conversation with the seller</p></div><button class="market-chat-close" id="marketChatClose" type="button" aria-label="Close chat">×</button></div>
+      <div class="market-chat-messages" id="marketChatMessages" aria-live="polite"><p class="market-chat-empty">Loading conversation…</p></div>
+      <p class="market-chat-status" id="marketChatStatus" role="status" aria-live="polite"></p>
+      <form class="market-chat-form" id="marketChatForm"><textarea id="marketChatInput" maxlength="2000" rows="1" placeholder="Write a message…" aria-label="Write a message" required></textarea><button id="marketChatSend" type="submit">Send</button></form>
+    </dialog>
+
+    <section class="market-community">
       <div class="wrap community-panel">
         <div class="community-symbol">A<span>✦</span></div>
         <div><div class="eyebrow eyebrow-blue">The Adale approach</div><h2>Discovery feels better<br>when community comes first.</h2><p>This preview explores a simple, welcoming marketplace style that can grow alongside the Adale app.</p></div>
@@ -129,7 +141,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-    import { getFirestore, collection, getDocs, doc, setDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, doc, getDoc, setDoc, addDoc, updateDoc, serverTimestamp, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCwcS3-caGxLdsBS5ZJsWJ3Rk8paWdH3ZM",
@@ -152,6 +164,10 @@
     const count = $("resultCount");
     const message = $("authMessage");
     const sellForm = $("sellProductForm");\n    const detailDialog = $("productDetailDialog");
+    const chatDialog = $("marketChatDialog");
+    let activeProduct = null;
+    let activeChatId = null;
+    let stopChatListener = null;
     let mode = "login";
     let allProducts = [];
 
@@ -182,6 +198,12 @@
     }
 
     function openProductDetails(product) {
+      activeProduct = product;
+      const currentUser = auth.currentUser;
+      const sellerUid = product.sellerUid || "";
+      const messageButton = $("messageSellerButton");
+      messageButton.hidden = !currentUser || !sellerUid || sellerUid === currentUser.uid;
+      messageButton.disabled = false;
       $("detailProductName").textContent = product.name || "Untitled listing";
       $("detailProductLocation").textContent = product.location || "Adale Marketplace";
       $("detailProductPrice").textContent = formatPrice(product.price);
@@ -196,6 +218,175 @@
 
     $("detailClose").addEventListener("click", () => detailDialog.close());
     detailDialog.addEventListener("click", (event) => { if (event.target === detailDialog) detailDialog.close(); });
+
+    function stopActiveChatListener() {
+      if (stopChatListener) {
+        stopChatListener();
+        stopChatListener = null;
+      }
+    }
+
+    function showChatStatus(text, error = false) {
+      const status = $("marketChatStatus");
+      status.textContent = text;
+      status.classList.toggle("error", error);
+    }
+
+    function renderChatMessages(snapshot) {
+      const container = $("marketChatMessages");
+      container.replaceChildren();
+      const currentUid = auth.currentUser?.uid;
+      if (snapshot.empty) {
+        const emptyState = document.createElement("p");
+        emptyState.className = "market-chat-empty";
+        emptyState.textContent = "Start the conversation. Send the seller a message.";
+        container.append(emptyState);
+        return;
+      }
+      snapshot.forEach((messageDoc) => {
+        const data = messageDoc.data();
+        const bubble = document.createElement("div");
+        bubble.className = "market-chat-bubble" + (data.senderId === currentUid ? " mine" : "");
+        const sender = document.createElement("span");
+        sender.className = "market-chat-sender";
+        sender.textContent = data.senderId === currentUid ? "You" : (data.senderName || "Adale user");
+        const body = document.createElement("div");
+        body.textContent = data.text || "";
+        const time = document.createElement("span");
+        time.className = "market-chat-time";
+        let shownTime = data.time || "";
+        if (!shownTime && data.timestamp?.toDate) shownTime = data.timestamp.toDate().toLocaleString();
+        time.textContent = shownTime;
+        bubble.append(sender, body, time);
+        container.append(bubble);
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function openSellerChat() {
+      const user = auth.currentUser;
+      const product = activeProduct;
+      if (!user) {
+        detailDialog.close();
+        setMessage("Please sign in to message a seller.", true);
+        $("accountEmail").focus();
+        return;
+      }
+      if (!product?.sellerUid) {
+        showChatStatus("This listing does not have a seller account linked yet.", true);
+        return;
+      }
+      if (product.sellerUid === user.uid) {
+        showChatStatus("This is your own listing.", true);
+        return;
+      }
+
+      const participantIds = [user.uid, product.sellerUid].sort();
+      const chatId = participantIds.join("_");
+      activeChatId = chatId;
+      stopActiveChatListener();
+      $("marketChatTitle").textContent = "Chat with " + (product.sellerName || "Adale seller");
+      $("marketChatSubtitle").textContent = product.name || "Marketplace conversation";
+      $("marketChatMessages").replaceChildren();
+      const loading = document.createElement("p");
+      loading.className = "market-chat-empty";
+      loading.textContent = "Opening your conversation…";
+      $("marketChatMessages").append(loading);
+      showChatStatus("");
+      $("marketChatInput").value = "";
+      detailDialog.close();
+      if (!chatDialog.open) chatDialog.showModal();
+
+      try {
+        const chatRef = doc(db, "chats", chatId);
+        const chatSnapshot = await getDoc(chatRef);
+        if (!chatSnapshot.exists()) {
+          await setDoc(chatRef, {
+            participants: participantIds,
+            createdAt: serverTimestamp()
+          });
+        } else {
+          const existing = chatSnapshot.data();
+          if (!Array.isArray(existing.participants) ||
+              existing.participants.length !== 2 ||
+              !participantIds.every((id) => existing.participants.includes(id))) {
+            throw new Error("This conversation could not be verified.");
+          }
+        }
+
+        const messagesQuery = query(
+          collection(db, "chats", chatId, "messages"),
+          orderBy("timestamp", "asc")
+        );
+        stopChatListener = onSnapshot(messagesQuery, renderChatMessages, (error) => {
+          console.error("Adale Marketplace chat listener error:", error);
+          showChatStatus(error.code === "permission-denied"
+            ? "Your account is not allowed to read this conversation."
+            : "Could not load messages. Please try again.", true);
+        });
+        showChatStatus("Messages are shared with the Adale app conversation.");
+      } catch (error) {
+        console.error("Adale Marketplace open chat error:", error);
+        showChatStatus(error.code === "permission-denied"
+          ? "Adale security rules did not allow this conversation. No security rules were changed."
+          : (error.message || "Could not open this conversation."), true);
+      }
+    }
+
+    $("messageSellerButton").addEventListener("click", openSellerChat);
+    $("marketChatClose").addEventListener("click", () => chatDialog.close());
+    chatDialog.addEventListener("click", (event) => {
+      if (event.target === chatDialog) chatDialog.close();
+    });
+    chatDialog.addEventListener("close", stopActiveChatListener);
+
+    $("marketChatForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const user = auth.currentUser;
+      const text = $("marketChatInput").value.trim();
+      const chatId = activeChatId;
+      if (!user || !chatId || !text) return;
+      const sendButton = $("marketChatSend");
+      sendButton.disabled = true;
+      showChatStatus("Sending…");
+      try {
+        let senderName = user.displayName || (user.email ? user.email.split("@")[0] : "Adale User");
+        try {
+          const profile = await getDoc(doc(db, "users", user.uid));
+          if (profile.exists() && profile.data().name) senderName = String(profile.data().name);
+        } catch (profileError) {
+          console.warn("Could not read Adale sender profile; using Auth display name.", profileError);
+        }
+        const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        await addDoc(collection(db, "chats", chatId, "messages"), {
+          text,
+          senderId: user.uid,
+          senderName,
+          voice: false,
+          timestamp: serverTimestamp(),
+          time,
+          delivered: true,
+          seen: false,
+          seenAt: null,
+          replyTo: null
+        });
+        await updateDoc(doc(db, "chats", chatId), {
+          lastMessageAt: serverTimestamp(),
+          lastMessageSenderId: user.uid,
+          lastMessageText: text.length > 200 ? text.substring(0, 200) : text
+        });
+        $("marketChatInput").value = "";
+        showChatStatus("Sent. This message is now in your Adale conversation.");
+      } catch (error) {
+        console.error("Adale Marketplace send message error:", error);
+        showChatStatus(error.code === "permission-denied"
+          ? "Message not sent. Adale security rules did not allow this action (for example, privacy or block settings)."
+          : "Message could not be sent. Please try again.", true);
+      } finally {
+        sendButton.disabled = false;
+      }
+    });
+
 
     function renderProducts(products) {
       const query = search.value.trim().toLowerCase();
@@ -394,6 +585,11 @@
     });
 
     onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        if (chatDialog.open) chatDialog.close();
+        stopActiveChatListener();
+        activeChatId = null;
+      }
       if (user) {
         $("authUserState").textContent = "Signed in as " + (user.displayName || user.email) + ".";
         form.hidden = true;
