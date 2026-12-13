@@ -68,6 +68,19 @@
             </form>
           </div>
         </section>
+        <section class="sell-panel" id="sellPanel" hidden aria-labelledby="sellTitle">
+          <div><div class="eyebrow eyebrow-blue">Sell with Adale</div><h2 id="sellTitle">List a new item</h2><p>Share an item with the Adale community.</p></div>
+          <form id="sellProductForm" class="sell-form">
+            <label class="auth-field">Product name<input id="sellName" required maxlength="100" placeholder="e.g. Phone"></label>
+            <label class="auth-field">Price (ETB)<input id="sellPrice" required maxlength="40" placeholder="e.g. 15000"></label>
+            <label class="auth-field">Description<textarea id="sellDescription" required maxlength="1500" rows="3" placeholder="Describe your item"></textarea></label>
+            <label class="auth-field">Location<input id="sellLocation" required maxlength="100" placeholder="City or area"></label>
+            <label class="auth-field">Product photo<input id="sellImage" type="file" accept="image/*" required></label>
+            <img id="sellImagePreview" class="sell-image-preview" alt="Selected product preview" hidden>
+            <button class="button button-blue auth-submit" id="sellSubmit" type="submit">Publish item</button>
+            <p class="auth-message" id="sellMessage" role="status" aria-live="polite"></p>
+          </form>
+        </section>
         <div class="market-toolbar">
           <div><div class="eyebrow eyebrow-blue">Browse a little</div><h2>Explore live listings</h2></div>
           <span class="result-count" id="resultCount" aria-live="polite">Sign in required</span>
@@ -100,7 +113,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-    import { getFirestore, collection, getDocs, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, doc, setDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCwcS3-caGxLdsBS5ZJsWJ3Rk8paWdH3ZM",
@@ -122,6 +135,7 @@
     const empty = $("noResults");
     const count = $("resultCount");
     const message = $("authMessage");
+    const sellForm = $("sellProductForm");
     let mode = "login";
     let allProducts = [];
 
@@ -227,6 +241,69 @@
       }
     }
 
+    $("sellImage").addEventListener("change", () => {
+      const file = $("sellImage").files[0];
+      const preview = $("sellImagePreview");
+      if (!file) { preview.hidden = true; preview.removeAttribute("src"); return; }
+      if (!file.type.startsWith("image/")) {
+        $("sellMessage").textContent = "Please choose an image file.";
+        $("sellImage").value = "";
+        return;
+      }
+      preview.src = URL.createObjectURL(file);
+      preview.hidden = false;
+      $("sellMessage").textContent = "";
+    });
+
+    sellForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const user = auth.currentUser;
+      const file = $("sellImage").files[0];
+      if (!user) { $("sellMessage").textContent = "Please sign in first."; return; }
+      if (!file || !file.type.startsWith("image/")) {
+        $("sellMessage").textContent = "Please choose a product photo.";
+        return;
+      }
+      const button = $("sellSubmit");
+      button.disabled = true;
+      $("sellMessage").textContent = "Uploading photo and publishing item…";
+      try {
+        const imageData = new FormData();
+        imageData.append("file", file);
+        imageData.append("upload_preset", "adale_profile");
+        const uploadResponse = await fetch("https://api.cloudinary.com/v1_1/man7u4kp/image/upload", {
+          method: "POST", body: imageData
+        });
+        const uploaded = await uploadResponse.json();
+        if (!uploadResponse.ok || !uploaded.secure_url || !uploaded.public_id) {
+          throw new Error("The photo could not be uploaded. Please try another image.");
+        }
+        await addDoc(collection(db, "products"), {
+          name: $("sellName").value.trim(),
+          price: $("sellPrice").value.trim(),
+          description: $("sellDescription").value.trim(),
+          location: $("sellLocation").value.trim(),
+          imageUrl: uploaded.secure_url,
+          imagePublicId: uploaded.public_id,
+          sellerUid: user.uid,
+          sellerName: user.displayName || "Adale User",
+          createdAt: serverTimestamp()
+        });
+        sellForm.reset();
+        $("sellImagePreview").hidden = true;
+        $("sellImagePreview").removeAttribute("src");
+        $("sellMessage").textContent = "Your item has been published successfully!";
+        await loadProducts();
+      } catch (error) {
+        console.error("Adale Marketplace publish error:", error);
+        $("sellMessage").textContent = error.code === "permission-denied"
+          ? "Firestore rules did not allow this listing. Please check the product rules."
+          : (error.message || "Could not publish item. Please try again.");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
     $("loginTab").addEventListener("click", () => setMode("login"));
     $("registerTab").addEventListener("click", () => setMode("register"));
     search.addEventListener("input", () => renderProducts(allProducts));
@@ -291,6 +368,7 @@
         $("loginTab").hidden = true;
         $("registerTab").hidden = true;
         $("logoutButton").hidden = false;
+        $("sellPanel").hidden = false;
         $("searchHint").textContent = "Live";
         await loadProducts();
       } else {
@@ -299,6 +377,7 @@
         $("loginTab").hidden = false;
         $("registerTab").hidden = false;
         $("logoutButton").hidden = true;
+        $("sellPanel").hidden = true;
         $("listingIntro").textContent = "Sign in to view live listings from the Adale community.";
         grid.replaceChildren();
         count.textContent = "Sign in required";
