@@ -1,13 +1,10 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#5146e5">
-
   <title>Verify Certificate | Adale Academy</title>
-
   <link rel="stylesheet" href="styles.css">
 
   <style>
@@ -37,12 +34,53 @@
       margin-bottom: 10px;
     }
 
+    .verify-form {
+      margin-top: 25px;
+    }
+
+    .verify-input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 15px;
+      margin: 12px 0;
+      border: 1px solid #d0d5dd;
+      border-radius: 10px;
+      font-size: 15px;
+      text-align: center;
+      letter-spacing: 1px;
+      outline: none;
+    }
+
+    .verify-input:focus {
+      border-color: #5146e5;
+      box-shadow: 0 0 0 3px rgba(81,70,229,.12);
+    }
+
+    .verify-button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #5146e5;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .verify-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
     .verify-status {
       margin: 20px 0;
       padding: 14px;
       border-radius: 10px;
       background: #f1f2f6;
       color: #344054;
+      overflow-wrap: anywhere;
     }
 
     .success {
@@ -92,15 +130,12 @@
 </head>
 
 <body>
-
   <div class="verify-container">
     <div class="verify-card">
 
       <div class="verify-icon">🎓</div>
 
-      <div class="verify-title">
-        Adale Academy
-      </div>
+      <div class="verify-title">Adale Academy</div>
 
       <h2>Certificate Verification</h2>
 
@@ -108,8 +143,29 @@
         Verify the authenticity of an Adale Academy certificate.
       </p>
 
-      <div id="status" class="verify-status">
-        Checking certificate...
+      <form id="verifyForm" class="verify-form">
+        <label for="certificateInput">
+          Enter your Certificate ID
+        </label>
+
+        <input
+          type="text"
+          id="certificateInput"
+          class="verify-input"
+          placeholder="Enter 32-character Certificate ID"
+          maxlength="32"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        >
+
+        <button type="submit" id="verifyButton" class="verify-button">
+          Verify Certificate
+        </button>
+      </form>
+
+      <div id="status" class="verify-status" style="display:none;">
+        Enter your Certificate ID to verify.
       </div>
 
       <div id="certificateDetails" class="certificate-details">
@@ -194,6 +250,9 @@
 
     const statusElement = document.getElementById("status");
     const detailsElement = document.getElementById("certificateDetails");
+    const inputElement = document.getElementById("certificateInput");
+    const buttonElement = document.getElementById("verifyButton");
+    const formElement = document.getElementById("verifyForm");
 
     function showStatus(message, type) {
       statusElement.textContent = message;
@@ -205,14 +264,24 @@
       document.getElementById(id).textContent = value ?? "";
     }
 
-    async function verifyCertificate() {
-      const params = new URLSearchParams(window.location.search);
-      const certificateId = params.get("id");
+    async function verifyCertificate(certificateId) {
+      certificateId = certificateId.trim().toUpperCase();
 
-      if (!certificateId || !/^[A-F0-9]{32}$/.test(certificateId)) {
-        showStatus("Invalid or missing Certificate ID.", "error");
+      detailsElement.style.display = "none";
+
+      if (!/^[A-F0-9]{32}$/.test(certificateId)) {
+        showStatus(
+          "Please enter a valid 32-character Certificate ID.",
+          "error"
+        );
+        inputElement.focus();
         return;
       }
+
+      buttonElement.disabled = true;
+      buttonElement.textContent = "Verifying...";
+
+      showStatus("Checking certificate records...", "");
 
       try {
         const snapshot = await db
@@ -259,6 +328,10 @@
           "success"
         );
 
+        const newUrl = new URL(window.location.href);
+        newUrl.searchParams.set("id", certificateId);
+        window.history.replaceState({}, "", newUrl);
+
       } catch (error) {
         console.error("Verification error:", error);
 
@@ -266,11 +339,26 @@
           "Unable to verify right now. Please try again later.",
           "error"
         );
+      } finally {
+        buttonElement.disabled = false;
+        buttonElement.textContent = "Verify Certificate";
       }
     }
 
-    verifyCertificate();
-  </script>
+    formElement.addEventListener("submit", function(event) {
+      event.preventDefault();
+      verifyCertificate(inputElement.value);
+    });
 
+    const params = new URLSearchParams(window.location.search);
+    const existingId = params.get("id");
+
+    if (existingId) {
+      inputElement.value = existingId;
+      verifyCertificate(existingId);
+    } else {
+      showStatus("Enter your Certificate ID to verify.", "");
+    }
+  </script>
 </body>
 </html>
