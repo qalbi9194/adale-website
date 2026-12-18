@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5146e5">
+
+  <title>Verify Certificate | Adale Academy</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .verify-container {
+      max-width: 700px;
+      margin: 55px auto;
+      padding: 20px;
+    }
+
+    .verify-card {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 18px;
+      box-shadow: 0 8px 35px rgba(0,0,0,.08);
+      text-align: center;
+    }
+
+    .verify-icon {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    .verify-title {
+      color: #5146e5;
+      font-size: 27px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .verify-status {
+      margin: 20px 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: #f1f2f6;
+      color: #344054;
+    }
+
+    .success {
+      background: #e8f8ef;
+      color: #167b42;
+    }
+
+    .error {
+      background: #fff0f0;
+      color: #b42318;
+    }
+
+    .certificate-details {
+      display: none;
+      text-align: left;
+      margin-top: 25px;
+    }
+
+    .detail-row {
+      padding: 13px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .detail-label {
+      color: #667085;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      color: #172033;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 25px;
+      color: #5146e5;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="verify-container">
+    <div class="verify-card">
+
+      <div class="verify-icon">🎓</div>
+
+      <div class="verify-title">
+        Adale Academy
+      </div>
+
+      <h2>Certificate Verification</h2>
+
+      <p>
+        Verify the authenticity of an Adale Academy certificate.
+      </p>
+
+      <div id="status" class="verify-status">
+        Checking certificate...
+      </div>
+
+      <div id="certificateDetails" class="certificate-details">
+
+        <div class="verify-icon">✅</div>
+
+        <h2 style="color:#168044;text-align:center;">
+          Verified Certificate
+        </h2>
+
+        <div class="detail-row">
+          <div class="detail-label">Student Name</div>
+          <div class="detail-value" id="studentName"></div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">Course</div>
+          <div class="detail-value" id="courseTitle"></div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">Language</div>
+          <div class="detail-value" id="languageName"></div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">Level</div>
+          <div class="detail-value" id="level"></div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">Certificate Title</div>
+          <div class="detail-value" id="certificateTitle"></div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">Final Exam Score</div>
+          <div class="detail-value" id="finalScore"></div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">XP Earned</div>
+          <div class="detail-value" id="xp"></div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">Certificate ID</div>
+          <div class="detail-value" id="certificateId"></div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-label">Issue Date</div>
+          <div class="detail-value" id="issuedAt"></div>
+        </div>
+
+      </div>
+
+      <a href="index.html" class="back-link">
+        ← Back to Adale Website
+      </a>
+
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwcS3-caGxLdsBS5ZJsWJ3Rk8paWdH3ZM",
+      authDomain: "adale-d4be5.firebaseapp.com",
+      projectId: "adale-d4be5",
+      storageBucket: "adale-d4be5.firebasestorage.app",
+      messagingSenderId: "314561992814",
+      appId: "1:314561992814:web:fab5cc54baf9a4cfb6ae7f",
+      measurementId: "G-FXSLPVW10Y"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    const db = firebase.firestore();
+
+    const statusElement = document.getElementById("status");
+    const detailsElement = document.getElementById("certificateDetails");
+
+    function showStatus(message, type) {
+      statusElement.textContent = message;
+      statusElement.className = "verify-status " + (type || "");
+      statusElement.style.display = "block";
+    }
+
+    function setText(id, value) {
+      document.getElementById(id).textContent = value ?? "";
+    }
+
+    async function verifyCertificate() {
+      const params = new URLSearchParams(window.location.search);
+      const certificateId = params.get("id");
+
+      if (!certificateId || !/^[A-F0-9]{32}$/.test(certificateId)) {
+        showStatus("Invalid or missing Certificate ID.", "error");
+        return;
+      }
+
+      try {
+        const snapshot = await db
+          .collection("publicCertificates")
+          .doc(certificateId)
+          .get();
+
+        if (!snapshot.exists) {
+          showStatus(
+            "Certificate not found. This certificate could not be verified.",
+            "error"
+          );
+          return;
+        }
+
+        const data = snapshot.data();
+
+        if (data.certificateId !== certificateId) {
+          showStatus("Certificate information is invalid.", "error");
+          return;
+        }
+
+        setText("studentName", data.studentName);
+        setText("courseTitle", data.courseTitle);
+        setText("languageName", data.languageName);
+        setText("level", data.level);
+        setText("certificateTitle", data.certificateTitle);
+        setText("finalScore", data.finalScore + "%");
+        setText("xp", data.xp + " XP");
+        setText("certificateId", data.certificateId);
+
+        let issueDate = "Not available";
+
+        if (data.issuedAt && data.issuedAt.toDate) {
+          issueDate = data.issuedAt.toDate().toLocaleDateString();
+        }
+
+        setText("issuedAt", issueDate);
+
+        detailsElement.style.display = "block";
+
+        showStatus(
+          "This certificate exists in the Adale Academy records.",
+          "success"
+        );
+
+      } catch (error) {
+        console.error("Verification error:", error);
+
+        showStatus(
+          "Unable to verify right now. Please try again later.",
+          "error"
+        );
+      }
+    }
+
+    verifyCertificate();
+  </script>
+
+</body>
+</html>
