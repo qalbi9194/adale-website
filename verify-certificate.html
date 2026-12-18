@@ -152,8 +152,8 @@
           type="text"
           id="certificateInput"
           class="verify-input"
-          placeholder="Enter 32-character Certificate ID"
-          maxlength="32"
+         placeholder="Enter Certificate ID (ADA-XXXX-XXXX)"
+         maxlength="13"
           autocomplete="off"
           spellcheck="false"
           required
@@ -264,86 +264,112 @@
       document.getElementById(id).textContent = value ?? "";
     }
 
-    async function verifyCertificate(certificateId) {
-      certificateId = certificateId.trim().toUpperCase();
+   
+async function verifyCertificate(certificateId) {
+  certificateId = certificateId.trim().toUpperCase();
 
-      detailsElement.style.display = "none";
+  detailsElement.style.display = "none";
 
-      if (!/^[A-F0-9]{32}$/.test(certificateId)) {
-        showStatus(
-          "Please enter a valid 32-character Certificate ID.",
-          "error"
-        );
-        inputElement.focus();
+  const isShortId = /^ADA-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(certificateId);
+  const isLegacyId = /^[A-F0-9]{32}$/.test(certificateId);
+
+  if (!isShortId && !isLegacyId) {
+    showStatus(
+      "Please enter a valid Certificate ID.",
+      "error"
+    );
+    inputElement.focus();
+    return;
+  }
+
+  buttonElement.disabled = true;
+  buttonElement.textContent = "Verifying...";
+  showStatus("Checking certificate records...", "");
+
+  try {
+    let fullCertificateId = certificateId;
+
+    if (isShortId) {
+      const aliasSnapshot = await db
+        .collection("certificateAliases")
+        .doc(certificateId)
+        .get();
+
+      if (!aliasSnapshot.exists) {
+        showStatus("Certificate not found.", "error");
         return;
       }
 
-      buttonElement.disabled = true;
-      buttonElement.textContent = "Verifying...";
+      fullCertificateId =
+        aliasSnapshot.data().certificateId;
 
-      showStatus("Checking certificate records...", "");
-
-      try {
-        const snapshot = await db
-          .collection("publicCertificates")
-          .doc(certificateId)
-          .get();
-
-        if (!snapshot.exists) {
-          showStatus(
-            "Certificate not found. This certificate could not be verified.",
-            "error"
-          );
-          return;
-        }
-
-        const data = snapshot.data();
-
-        if (data.certificateId !== certificateId) {
-          showStatus("Certificate information is invalid.", "error");
-          return;
-        }
-
-        setText("studentName", data.studentName);
-        setText("courseTitle", data.courseTitle);
-        setText("languageName", data.languageName);
-        setText("level", data.level);
-        setText("certificateTitle", data.certificateTitle);
-        setText("finalScore", data.finalScore + "%");
-        setText("xp", data.xp + " XP");
-        setText("certificateId", data.certificateId);
-
-        let issueDate = "Not available";
-
-        if (data.issuedAt && data.issuedAt.toDate) {
-          issueDate = data.issuedAt.toDate().toLocaleDateString();
-        }
-
-        setText("issuedAt", issueDate);
-
-        detailsElement.style.display = "block";
-
-        showStatus(
-          "This certificate exists in the Adale Academy records.",
-          "success"
-        );
-
-        const newUrl = new URL(window.location.href);
-        newUrl.searchParams.set("id", certificateId);
-        window.history.replaceState({}, "", newUrl);
-
-      } catch (error) {
-        console.error("Verification error:", error);
-
-        showStatus(
-          "Unable to verify right now. Please try again later.",
-          "error"
-        );
-      } finally {
-        buttonElement.disabled = false;
-        buttonElement.textContent = "Verify Certificate";
+      if (!/^[A-F0-9]{32}$/.test(fullCertificateId)) {
+        showStatus("Certificate information is invalid.", "error");
+        return;
       }
     }
+
+    const snapshot = await db
+      .collection("publicCertificates")
+      .doc(fullCertificateId)
+      .get();
+
+    if (!snapshot.exists) {
+      showStatus(
+        "Certificate not found. This certificate could not be verified.",
+        "error"
+      );
+      return;
+    }
+
+    const data = snapshot.data();
+
+    if (data.certificateId !== fullCertificateId) {
+      showStatus("Certificate information is invalid.", "error");
+      return;
+    }
+
+    setText("studentName", data.studentName);
+    setText("courseTitle", data.courseTitle);
+    setText("languageName", data.languageName);
+    setText("level", data.level);
+    setText("certificateTitle", data.certificateTitle);
+    setText("finalScore", data.finalScore + "%");
+    setText("xp", data.xp + " XP");
+    setText("certificateId", certificateId);
+
+    let issueDate = "Not available";
+
+    if (data.issuedAt && data.issuedAt.toDate) {
+      issueDate = data.issuedAt.toDate().toLocaleDateString();
+    }
+
+    setText("issuedAt", issueDate);
+
+    detailsElement.style.display = "block";
+
+    showStatus(
+      "This certificate exists in the Adale Academy records.",
+      "success"
+    );
+
+    const newUrl = new URL(window.location.href);
+    newUrl.searchParams.set("id", certificateId);
+    window.history.replaceState({}, "", newUrl);
+
+  } catch (error) {
+    console.error("Verification error:", error);
+
+    showStatus(
+      "Unable to verify right now. Please try again later.",
+      "error"
+    );
+  } finally {
+    buttonElement.disabled = false;
+    buttonElement.textContent = "Verify Certificate";
+  }
+}
+
 
     formElement.addEventListener("submit", function(event) {
       event.preventDefault();
